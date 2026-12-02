@@ -114,18 +114,18 @@ connection is one of such connections given by
 \end{cases}
 \]
 where $D$ denotes the Riemannian connection of $g$. Clearly,
-$\nabla^{B}$ preserves the decomposition, and it also satisfies
+$\nabla^{\mathfrak B}$ preserves the decomposition, and it also satisfies
 \[
-\nabla^{B}_X g_H=0
+\nabla^{\mathfrak B}_X g_H=0
 \qquad\text{and}\qquad
-\nabla^{B}_Y g_V=0
+\nabla^{\mathfrak B}_Y g_V=0
 \]
-for any $X\in H$ and $Y\in V$. However, $\nabla^{B}$ does \textit{not} preserve the Riemannian metric $g$ in general.
+for any $X\in H$ and $Y\in V$. However, $\nabla^{\mathfrak B}$ does \textit{not} preserve the Riemannian metric $g$ in general.
 
 \begin{lemma}
 For any \(X,Y\in\Gamma(TM)\), we have
 \[
-T^{\nabla ^B}(X,Y)
+T_{\nabla ^{\mathfrak B}}(X,Y)
 =
 -\pi_V\bigl([\pi_H(X),\pi_H(Y)]\bigr)
 -\pi_H\bigl([\pi_V(X),\pi_V(Y)]\bigr).
