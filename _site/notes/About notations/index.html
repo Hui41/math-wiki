@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -140,10 +152,10 @@ When we have to use different conventions, we give an explanation.</p>
 		\omega \wedge \eta=\frac{(k+l) !}{k ! l !} \operatorname{Alt}(\omega \otimes \eta), \quad  \alpha \beta= \operatorname{Sym}(\alpha \otimes \beta).
 	\end{equation*}</p>
 <p>Then one can show that</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:18:1">\begin{equation}
 		\Phi \wedge\Psi \wedge \eta=\frac{(r+s+t) !}{r ! s ! t !} \operatorname{Alt}(\Phi \otimes \Psi \otimes \eta).
 	\end{equation}</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:21:1">\begin{equation}
 		\omega^{i_{1}} \wedge \omega^{i_{2}} \wedge \cdots \wedge \omega^{i_{r}}=r ! \operatorname{Alt}\left(\omega^{i_{1}} \otimes \omega^{i_{2}} \otimes \cdots \otimes \omega^{i_{r}}\right).
 	\end{equation}</p>
 <p>The interior product and the exterior product are</p>
@@ -216,7 +228,7 @@ d:\Omega^k(M)\to \Omega^{k+1}(M)
 	\eta_{(k)}	\bar \wedge \omega_{(l)} =\operatorname{Alt}(\omega \otimes \eta), \quad \eta	\bar \wedge \omega =\frac{k!l!}{(k+l)!} \eta \wedge \omega, \quad \bar d \eta =\frac{1}{k+1} d \eta,
 	\end{equation*}</p>
 <p>and</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:85:1">\begin{equation}
 		\omega^{i_{1}} \wedge \omega^{i_{2}} \wedge \cdots \wedge \omega^{i_{r}}=r ! 
 		\omega^{i_{1}}\bar \wedge \omega^{i_{2}} \bar \wedge \cdots \bar \wedge \omega^{i_{r}}.
 	\end{equation}</p>
@@ -240,7 +252,7 @@ Set</p>
 <p>\[\nabla_{\frac{\partial }{\partial x^i}} 
 \frac{\partial }{\partial x^j} := \Gamma_{i j}^{k} \frac{\partial }{\partial x^k},\]</p>
 <p>then</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:111:1">\begin{equation}
 	\boxed{\Gamma_{i j}^{k}=\frac{1}{2} g^{k \ell}\left(\frac{\partial}{\partial x^{i}}
 	g_{j \ell}+\frac{\partial}{\partial x^{j}} g_{i \ell}-\frac{\partial}{\partial x^{\ell}} 
 	g_{i j}\right).}
@@ -270,19 +282,19 @@ Set</p>
 \Gamma_{k j}^i=\omega^i\left(\nabla_{e_k} e_j\right)=\omega_j^i\left(e_k\right) .
 \end{equation*}</p>
 <p>Change of frames: \(\bar{e}_i=a_i^ke_k,\) and \((b_i^j)\) inverts \((a_i^j)\) (thus \(\bar{\omega}^i=b^i_j \omega^j\), \(b_k^j a^k_i=\delta_{ij}\) and \(b_j^k a^i_k=\delta_{ij}\)), then</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:142:1">\begin{equation}
 \overline{\omega_j^i}=\left(a_j^l \omega_l^k+d a_j^k\right) b_k^i .
 \end{equation}</p>
 <div class="wiki-heading-with-edit"><h2>Riemannian Curvature tensor</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:146:1" title="Edit section at source line 146" aria-label="Edit section in VS Code">Edit</a></div>
 <p>We adopt the following convention:</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:148:1">\begin{equation}
    \boxed{ \begin{aligned}
         &amp;R(X, Y) Z=\nabla_{X} \nabla_{Y} Z-\nabla_{Y} \nabla_{X} Z-\nabla_{[X, Y]} Z,\\
         &amp;R(X, Y, Z, W)=\langle R(Z,W) Y, X\rangle.
     \end{aligned}}
 \end{equation}</p>
 <p>Local coefficients are</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:155:1">\begin{equation}
 \begin{aligned}
     &amp;R(e_k,e_l)e_j=R_{jkl}^h e_h,\\
     &amp;R_{ijkl}=R(e_i,e_j,e_k,e_l)=g_{ih}R_{jkl}^h.
@@ -334,7 +346,7 @@ v
 <header>Proposition</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:202:1" title="Edit proposition at source line 202" aria-label="Edit proposition in VS Code">Edit</a>
 <section>
 <p>For Levi-Civita connection, we have the following curvature symmetries:</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:204:1">\begin{equation}
 \left\{\begin{aligned}
 &amp; \text { (i) } R(X, Y) Z+R(Y, X) Z=0, \\
 &amp; \text { (ii) } R(X, Y) Z+R(Y, Z) X+R(Z, X) Y=0, \\
@@ -343,7 +355,7 @@ v
 \end{aligned}\right.
 \end{equation}</p>
 <p>or</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:213:1">\begin{equation}
 \left\{\begin{array}{l}
 \text { (i) } R_{j k l}^i+R_{j l k}^i=0, \\
 \text { (ii) } R_{j k l}^i+R_{k l j}^i+R_{i j k}^i=0, \\
@@ -353,14 +365,14 @@ v
 \end{array}\right.
 \end{equation}</p>
 <p>Moreover, the Second Bianchi identity holds:</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:224:1">\begin{equation}
 \begin{gathered}
 \nabla R(V, W, X, Y ; Z)+\nabla R(V, W, Y, Z ; X)+ 
 \nabla R(V, W, Z, X ; Y)=0,
 \end{gathered}
 \end{equation}</p>
 <p>or</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:231:1">\begin{equation}
     R_{ijkl,h}+R_{ijlh,k}+R_{ijhk,l}=0.
 \end{equation}</p>
 </section>
@@ -372,36 +384,36 @@ v
 	\end{aligned} \]</p>
 <div class="wiki-heading-with-edit"><h2>Covariant derivatives</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:242:1" title="Edit section at source line 242" aria-label="Edit section in VS Code">Edit</a></div>
 <p>Write an \((r,s)\)-type tensor \(\phi \in T_{s}^{r}(M)\) as</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:244:1">\begin{equation}
     \phi=\phi_{j_1 \cdots j_i}^{i_i \cdots i_s} \frac{\partial}{\partial x^{i_1}} \otimes \cdots \otimes \frac{\partial}{\partial x^{i_r}} \otimes d x^{j_1} \otimes \cdots \otimes d x^{j_s}. 
 \end{equation}</p>
 <p>Given a linear connection \(\nabla \), we wrtie the covariant derivate of \(\phi \) as</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:248:1">\begin{equation}
     \nabla_X \phi=X^k \phi_{j_1 \cdots  j_s,k}^{i_1 \cdots i_r} \frac{\partial}{\partial x^{i_1}} \otimes \cdots \otimes \frac{\partial}{\partial x^{i_r}} \otimes d x^{j_1} \otimes \cdots \otimes d x^{j_s}.
 \end{equation}</p>
 <p>Hence</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:252:1">\begin{equation}
     \phi_{j_{1} \cdots j_{s, k}}^{i_{1} \cdots i_{r}}= \frac{\partial \phi_{j_{1} \cdots j_{s}}^{i_{1} \cdots i_{r}}}{\partial x^{k}}+\sum_{t=1}^{r} \Gamma_{kl}^{i_{t}} \phi_{j_{1} \cdots j_{s}}^{i_{1} \cdots i_{t-1} l i_{t+1} \cdots i_{r}}-
     \sum_{t=1}^{s} \Gamma_{k j_{t}}^{l} \phi_{j_{1} \cdots j_{t-1}l j_{t+1} \cdots j_{s}}^{i_{1} \cdots i_{r}},
 \end{equation}</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:256:1">\begin{equation}
 \nabla \phi=\phi_{j_1 \cdots j_j, k}^{i_1 \cdots i_r} d x^k \otimes \frac{\partial}{\partial x^{i_1}} \otimes \cdots \otimes \frac{\partial}{\partial x^{i_r}} \otimes d x^{j_1} \otimes \cdots \otimes d x^{j_1}.
 \end{equation}</p>
 <p>Second derivative for a tensor \(\phi:\)</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:260:1">\begin{equation}
 \nabla^2 \phi(\cdots ; X, Y)=\left(\nabla_Y\left(\nabla_X \phi\right)\right)(\cdots)-\nabla_{\nabla_Y X} \phi(\cdots).
 \end{equation}</p>
 <div class="theorem proposition">
 <header>Proposition (Ricci identity)</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:264:1" title="Edit proposition at source line 264" aria-label="Edit proposition in VS Code">Edit</a>
 <section>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:265:1">\begin{equation}
 \begin{aligned}
 &amp; \nabla^2 \phi(\cdots ; X, Y)-\nabla^2 \phi(\cdots ; Y, X) \\
 = &amp; R(Y, X) \phi(\cdots)=-R(X, Y) \phi(\cdots) ,
 \end{aligned}
 \end{equation}</p>
 <p>under frames:</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:272:1">\begin{equation}
 \begin{aligned}
 &amp; \phi_{j_1 \cdots j_s, k l}^{i_1 \cdots i_r}-\phi_{j_1 \cdots j_s, l k}^{i_1 \cdots i_r} \\
 = &amp; \sum_{\alpha=1}^s \phi_{j_1 \cdots j_{\alpha-1} h j_{\alpha+1} \cdots j_s}^{i_1 \cdots i_r} R_{j_\alpha k l}^h-  \sum_{\beta=1}^r \phi_{j_1 \cdots j_s}^{i_1 \cdots i_{\beta-1} h i_{\beta+1} \cdots i_r} R_{h k l}^{i_\beta} .
@@ -410,19 +422,19 @@ v
 </section>
 </div>
 <p>Set</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:282:1">\begin{equation}
 \nabla_X e_i=\omega_i^j(X) e_j, \quad \nabla_X \omega^i=-\omega_j^i(X) \omega^j,
 \end{equation}</p>
 <p>thus the Christoffel symbols are given by</p>
 <p>\[ \Gamma _{ji}^{k}= \omega _{i}^{k}(e_{j}). \]</p>
 <p>Define</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:288:1">\begin{equation}
 \begin{aligned}
 &amp; D \phi_{j_1 \cdots j_s}^{i_1 \cdots i_r} :=\phi_{j_1 \cdots j_s, k}^{i_1 \cdots i_r} \omega^k=d \phi_{j_1 \cdots j_s}^{i_1 \cdots i_r}+\sum_{t=1}^{r} \phi_{j_1 \cdots j_s}^{i_1 \cdots i_{t-1} l i_{t+1} \cdots i_r} \omega_l^{i_t}- \sum_{t=1}^s \phi_{j_1 \cdots j_{t-1} l j_{t+1} \cdots j_s}^{i_1 \cdots i_{r}} \omega^l_{j_t},
 \end{aligned}
 \end{equation}</p>
 <p>then</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:294:1">\begin{equation}
 \nabla \phi=\left(D \phi_{j_1 \cdots j_s}^{i_1 \cdots i_r}\right) \otimes e_{i_1} \otimes \cdots \otimes e_{i_1} \otimes \omega^{j_1} \otimes \cdots \otimes \omega^{j_s}.
 \end{equation}</p>
 <div class="wiki-heading-with-edit"><h2>Connection forms</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:298:1" title="Edit section at source line 298" aria-label="Edit section in VS Code">Edit</a></div>
@@ -487,7 +499,7 @@ Then</p>
     y_\alpha^i=\frac{\partial y^i}{\partial x^\alpha} ; \quad y_{\alpha \beta}^i=\frac{\partial^2 y^i}{\partial x^\alpha \partial x^\beta}- ^M\Gamma_{\alpha \beta}^\gamma y_\gamma^i+ ^N\Gamma_{j k}^i y_\alpha^j y_{\beta}^k.
 \end{equation*}</p>
 <p>Similarly,</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/About%20notations.wiki:357:1">\begin{equation}
     \boxed{
 	f_{i j k}^I-f_{i k j}^I=f_l^I R_{ijk}^l-f_i^J f_j^K f_k^L \tilde{R}_{J K L}^I.}
 \end{equation}</p>
@@ -500,5 +512,24 @@ Then</p>
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

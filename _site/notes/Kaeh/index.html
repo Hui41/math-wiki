@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -411,7 +423,7 @@ g_{AB} = g(Z_A, Z_B), \quad A, B = 1, \dots, n, \bar{1}, \dots, \bar{n}.
 \boxed{\Phi = -i \sum_{\alpha, \beta = 1}^n g_{\alpha \bar{\beta}} dz^{\alpha} \wedge d\bar{z}^{\beta}.}
 \]</p>
 <p>For \(g\) to be Kählerian:</p>
-<p>\begin{equation}\label{kl}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Kaeh.wiki:252:1">\begin{equation}\label{kl}
 	\frac{\partial g_{\alpha \bar{\beta}}}{\partial z^{\gamma}} = \frac{\partial g_{\gamma \bar{\beta}}}{\partial z^{\alpha }}, \quad \frac{\partial g_{\alpha \bar{\beta}}}{\partial \bar{z}^{\gamma}} = \frac{\partial g_{\alpha \bar{\gamma}}}{\partial \bar{z}^{\beta}}.
 \end{equation}</p>
 <p>For an affine connection, set</p>
@@ -469,7 +481,7 @@ K^{\alpha}_{\beta \bar \gamma \delta}, \quad K^{\alpha}_{\beta \gamma \bar{\delt
 K_{\alpha \bar{\beta} \gamma \bar \delta}, \quad K_{\bar \alpha \beta \bar{\gamma} \delta}, \quad K_{\alpha \bar{\beta} \bar{\gamma} \delta}, \quad K_{\bar{\alpha} \beta \gamma \bar{\delta}}.
 \]</p>
 <p>We obtain</p>
-<p>\begin{equation}\label{eq:80}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Kaeh.wiki:311:1">\begin{equation}\label{eq:80}
 	K^{\alpha}_{\beta \gamma \bar \delta} = -\partial \Gamma^{\alpha}_{\beta \gamma} / \partial \bar z^{\delta},
 \end{equation}</p>
 <p>\[
@@ -485,10 +497,10 @@ K_{AB} = \sum_C K^C_{ACB}
 \frac{\partial G}{\partial z^{\alpha}} = G \sum_{\beta, \gamma} g^{\beta \bar{\gamma}} \frac{\partial g_{\beta \bar{\gamma}}}{\partial z^{\alpha}}.
 \]</p>
 <p>Thus</p>
-<p>\begin{equation}\label{eq:92}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Kaeh.wiki:328:1">\begin{equation}\label{eq:92}
 	\sum_{\gamma} \Gamma^{\gamma}_{\alpha \gamma} = \frac{\partial \log(G)}{\partial z^{\alpha}},
 \end{equation}</p>
-<p>\begin{equation}\label{eq:93}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Kaeh.wiki:331:1">\begin{equation}\label{eq:93}
 	K_{\alpha \bar{\beta}} = -\frac{\partial^2 \log(G)}{\partial z^{\alpha} \partial \bar{z}^{\beta}}.
 \end{equation}</p>
 <p>Also</p>
@@ -891,5 +903,24 @@ R^{\beta}_{\alpha \bar i \bar{j}} = R^{\beta}_{\alpha i j}, \quad R^{\beta}_{\al
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

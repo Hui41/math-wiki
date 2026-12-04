@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -194,7 +206,7 @@ J\left(X, f \frac{d}{d t}\right)=\left(\phi X-f \xi, \eta(X) \frac{d}{d t}\right
 <header>Definition</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:62:1" title="Edit definition at source line 62" aria-label="Edit definition in VS Code">Edit</a>
 <section>
 <p>We are thus led to define four tensors \(N^{(1)}, N^{(2)}, N^{(3)}, N^{(4)}\) by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:64:1">\begin{equation}
         \begin{aligned}
 N^{(1)}(X, Y) &amp; =[\phi, \phi](X, Y)+2 d \eta(X, Y) \xi, \\
 N^{(2)}(X, Y) &amp; =\left(L_{\phi X} \eta\right)(Y)-\left(L_{\phi Y} \eta\right)(X), \\
@@ -220,7 +232,7 @@ N^{(4)} &amp; =\left(L_{\xi} \eta\right)(X) .
 <header>Lemma</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:81:1" title="Edit lemma at source line 81" aria-label="Edit lemma in VS Code">Edit</a>
 <section>
 <p>For an almost contact metric structure \((\phi, \xi, \eta, g)\), the covariant derivative of \(\phi\) is given by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:83:1">\begin{equation}
          \begin{aligned}
 2 g\left(\left(\nabla_X \phi\right) Y, Z\right)= &amp; 3 d \Phi(X, \phi Y, \phi Z)-3 d \Phi(X, Y, Z)+g\left(N^{(1)}(Y, Z), \phi X\right) \\
 &amp; +N^{(2)}(Y, Z) \eta(X)+2 d \eta(\phi Y, X) \eta(Z) \\
@@ -233,7 +245,7 @@ N^{(4)} &amp; =\left(L_{\xi} \eta\right)(X) .
 <header>Definition</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:92:1" title="Edit definition at source line 92" aria-label="Edit definition in VS Code">Edit</a>
 <section>
 <p>Define  a tensor</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:94:1">\begin{equation}
         h:=\frac{1}{2}\left(L_{\xi} \phi\right) X=\frac{1}{2}N^{(3)}.
     \end{equation}</p>
 </section>
@@ -248,7 +260,7 @@ N^{(4)} &amp; =\left(L_{\xi} \eta\right)(X) .
 <header>Lemma</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:102:1" title="Edit lemma at source line 102" aria-label="Edit lemma in VS Code">Edit</a>
 <section>
 <p>On a contact metric manifold \(h\) is a symmetric operator,</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:104:1">\begin{equation}
         \nabla_X \xi=-\phi X-\phi h X.
     \end{equation}</p>
 <p>\(h\) anticommutes with \(\phi\), and \(\operatorname{tr} h=0\).</p>
@@ -271,7 +283,7 @@ N^{(4)} &amp; =\left(L_{\xi} \eta\right)(X) .
 <header>Theorem</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:117:1" title="Edit theorem at source line 117" aria-label="Edit theorem in VS Code">Edit</a>
 <section>
 <p>An almost contact metric structure \((\phi, \xi, \eta, g)\) is Sasakian if and only if</p>
-<p>\begin{equation}\label{eq28}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:119:1">\begin{equation}\label{eq28}
         \left(\nabla_X \phi\right) Y=g(X, Y) \xi-\eta(Y) X .
     \end{equation}</p>
 </section>
@@ -294,11 +306,11 @@ N^{(4)} &amp; =\left(L_{\xi} \eta\right)(X) .
 <div class="wiki-heading-with-edit"><h2>More about Sasakian manifolds</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:262:1" title="Edit section at source line 262" aria-label="Edit section in VS Code">Edit</a></div>
 <p>Recall that
 a <strong>contact metric structure</strong> on an odd-dimensional manifold \(N^{2 n+1}\) is given by \((\varphi, \xi, \eta, g)\), where \(\varphi\) is a tensor field of type \((1,1)\) on \(N, \xi\) is a vector field, \(\eta\) is an 1-form and \(g\) is a Riemannian metric such that</p>
-<p>\begin{equation}\label{eq1}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:266:1">\begin{equation}\label{eq1}
         \varphi^2=-I+\eta \otimes \xi, \quad \eta(\xi)=1
     \end{equation}</p>
 <p>and</p>
-<p>\begin{equation}\label{eq2}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:270:1">\begin{equation}\label{eq2}
     g(\varphi X, \varphi Y)=g(X, Y)-\eta(X) \eta(Y), \quad g(X, \varphi Y)=d \eta(X, Y), \quad \forall X, Y \in C(T N) .
 \end{equation}</p>
 <div class="theorem remark">
@@ -328,18 +340,18 @@ a contact metric manifold \((N, \varphi, \xi, \eta, g)\) is called <strong>Sasak
 N_{\varphi}+2 d \eta \otimes \xi=0,
 \]</p>
 <p>where</p>
-<p>\begin{equation}\label{eq:Jtorsion}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:293:1">\begin{equation}\label{eq:Jtorsion}
     N_{\varphi}(X, Y)=[\varphi X, \varphi Y]-\varphi[\varphi X, Y]-\varphi[X, \varphi Y]+\varphi^2[X, Y], \quad \forall X, Y \in C(T N),
 \end{equation}</p>
 <p>is the <strong>Nijenhuis tensor</strong> field of \(\varphi\), or, equivalently, if</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:297:1">\begin{equation}
     \left(\nabla_X \varphi\right)(Y)=g(X, Y) \xi-\eta(Y) X, \quad \forall X, Y \in C(T N) .
 \end{equation}</p>
 <div class="theorem remark">
 <header>Remark</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:301:1" title="Edit remark at source line 301" aria-label="Edit remark in VS Code">Edit</a>
 <section>
 <p>We note that from the above formula it follows</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:303:1">\begin{equation}
         \nabla_X \xi=-\varphi X.
     \end{equation}</p>
 </section>
@@ -355,23 +367,23 @@ N_{\varphi}+2 d \eta \otimes \xi=0,
 </section>
 </div>
 <p>We denote by \(\nabla^\theta\) the Levi-Civita connection of \(\left(M, g_\theta\right)\). One can see that the Levi-Civita connection \(\nabla^\theta\) is related to the Tanaka-Webster connection \(\nabla\) by</p>
-<p>\begin{equation}\label{eq33}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:321:1">\begin{equation}\label{eq33}
     \nabla^\theta=\nabla+(\Omega-A) \otimes T+\tau \otimes \theta+2 \theta \odot J,
 \end{equation}</p>
 <p>where \(2(\theta \odot J)(X, Y)=\theta(X) J Y+\theta(Y) J X\). Thus, we have \(\nabla_X^\theta T=\) \(\tau(X)+J X\). In particular,</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:325:1">\begin{equation}
     \nabla_T^\theta T=0.
 \end{equation}</p>
 <p>If \(X, Y \in H(M)\), then</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:329:1">\begin{equation}
     \nabla_X^\theta Y=\nabla_X Y+[\Omega(X, Y)-A(X, Y)] T .
 \end{equation}</p>
 <p>Since \(\nabla^\theta-\nabla\) is a \((1,2)\) tensor field on \(M\) and \(\nabla_T^\theta T=\nabla_T T=0\), we can define a vector field \(V\) on \(M\) given by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:333:1">\begin{equation}
     V=\operatorname{trace}_{g_\theta}\left(\nabla^\theta-\nabla\right)=\operatorname{trace}_{G_\theta}\left(\nabla^\theta-\nabla\right) .
 \end{equation}</p>
 <p>Actually we have</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:337:1">\begin{equation}
     V=-\operatorname{trace}_{g_\theta}(\tau) T=0
 \end{equation}</p>
 <div class="theorem definition">
@@ -379,7 +391,7 @@ N_{\varphi}+2 d \eta \otimes \xi=0,
 <section>
 <p>Let \((N, \varphi, \xi, \eta, g)\) be a Sasakian manifold. The sectional curvature of a 2 -plane generated by \(X\) and \(\varphi X\), where \(X\) is an unit vector orthogonal to \(\xi\), is called the \(\varphi\)-<strong>sectional curvature</strong> determined by \(X\). If the \(\varphi\)-sectional curvature is a constant \(c\), then \((N, \varphi, \xi, \eta, g)\) is called a <strong>Sasakian space form</strong> and it is denoted by \(N(c)\).
 The curvature tensor field of a Sasakian space form \(N(c)\) is given by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:350:1">\begin{equation}
     \begin{aligned}
 R(X, Y) Z= &amp; \frac{c+3}{4}\{g(Z, Y) X-g(Z, X) Y\}+\frac{c-1}{4}\{\eta(Z) \eta(X) Y- \\
 &amp; -\eta(Z) \eta(Y) X+g(Z, X) \eta(Y) \xi-g(Z, Y) \eta(X) \xi+ \\
@@ -398,11 +410,11 @@ R(X, Y) Z= &amp; \frac{c+3}{4}\{g(Z, Y) X-g(Z, X) Y\}+\frac{c-1}{4}\{\eta(Z) \et
 <header>Remark</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:363:1" title="Edit remark at source line 363" aria-label="Edit remark in VS Code">Edit</a>
 <section>
 <p>A direct consequence of \(\eqref{eq33}\) is that, for Sasakian manifolds, we have(substitute \(\tau=0, A=0\) )</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:365:1">\begin{equation}
         K(X, JX)=K^{\theta}(X,JX)+3, \forall X \in \mathcal{H}(M),
     \end{equation}</p>
 <p>and</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:369:1">\begin{equation}
         K(X, T)=K^{\theta}(X,T)-1=0, \forall X \in \mathcal{H}(M),
     \end{equation}</p>
 <p>where \(K\) is sectional curvature wrt TW connection, while \(K^{\theta}\) is the sectional curvature wrt LC connection.</p>
@@ -415,7 +427,7 @@ R(X, Y) Z= &amp; \frac{c+3}{4}\{g(Z, Y) X-g(Z, X) Y\}+\frac{c-1}{4}\{\eta(Z) \et
 </section>
 </div>
 <p>To begin, let \((\phi, \xi, \eta, g)\) be a contact metric structure and recall the notion of a \(\mathcal{D}\)-<strong>homothetic deformation</strong>:</p>
-<p>\begin{equation}\label{eq6}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Sas.wiki:380:1">\begin{equation}\label{eq6}
     \bar{\eta}=a \eta, \quad \bar{\xi}=\frac{1}{a} \xi, \quad \bar{\phi}=\phi, \quad \bar{g}=a g+a(a-1) \eta \otimes \eta,
 \end{equation}</p>
 <p>where \(a\) is a positive constant. The deformed structure \((\bar{\phi}, \bar{\xi}, \bar{\eta}, \bar{g})\) is again a contact metric structure, and it enjoys many of the properties of the original structure. In particular, if \((\phi, \xi, \eta, g)\) is Sasakian, so is \((\bar{\phi}, \bar{\xi}, \bar{\eta}, \bar{g})\); if \(M(c)\) is a Sasakian space form, then deforming the structure, we obtain the Sasakian space form \(M(\bar{c})\) where</p>
@@ -484,5 +496,24 @@ existence theorem of Sasakian space forms.</p>
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

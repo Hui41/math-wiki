@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -155,7 +167,7 @@ f(0)=0,\qquad f'(0)=1.
 \end{cases}
 \]</p>
 <p>Hence,</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Comparison.wiki:33:1">\begin{equation}
 \label{1}
     f(r)=
 \begin{cases}
@@ -173,7 +185,7 @@ r,
 <header>Proposition</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Comparison.wiki:49:1" title="Edit proposition at source line 49" aria-label="Edit proposition in VS Code">Edit</a>
 <section>
 <p>The distance function \(\rho \) on \(\overline{M}(K_0)\) can be expressed as</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Comparison.wiki:51:1">\begin{equation}
         \hess(\rho )=\frac{f'(\rho )}{f(\rho )}(g-d \rho \otimes d\rho ),
     \end{equation}</p>
 <p>where \(f\) is defined by  \eqref{1}.</p>
@@ -325,7 +337,7 @@ Let \(\rho_1\) denote the distance function on \(M_1\) from \(\gamma_1(0)\).</p>
 r&lt;\frac{\pi}{\sqrt{K_0}}.
 \]</p>
 <p>Then</p>
-<p>\begin{equation}\label{3}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Comparison.wiki:202:1">\begin{equation}\label{3}
     (\Delta \rho_1)\bigl(\gamma_1(r)\bigr)
 \le
 (m-1)\frac{f'(r)}{f(r)},
@@ -436,5 +448,24 @@ F(x)\ge 0,
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

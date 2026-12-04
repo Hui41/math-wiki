@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -206,7 +218,7 @@ Since</p>
 <p>Note that</p>
 <p>\[ -\pi _{\mathcal{V}}([X,J_Z X])=T(X, J_Z X) .\]</p>
 <p>By polarization, the H-type condition implies the Clifford relation</p>
-<p>\begin{equation}\label{clif}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Hfoli.wiki:69:1">\begin{equation}\label{clif}
 	J_ZJ_W+J_WJ_Z=-2\langle Z,W\rangle\operatorname{Id}_{\mathcal H}.
 \end{equation}</p>
 <p>From this we see</p>
@@ -370,5 +382,24 @@ entirely encoded by the torsion.</p>
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

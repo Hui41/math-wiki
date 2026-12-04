@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -140,11 +152,11 @@ article .theorem >
 </section>
 </div>
 <p>If we set \( z_j = x_j + iy_j \), then \( (x_1, \ldots, x_n, y_1, \ldots, y_n, t) \) form a real coordinate system for \( H_n \). In this coordinate system we define the following vector fields:</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:15:1">\begin{equation}
 X_j = \frac{\partial}{\partial x_j} + 2y_j \frac{\partial}{\partial t}, \quad Y_j = \frac{\partial}{\partial y_j} - 2x_j \frac{\partial}{\partial t}, \quad T = \frac{\partial}{\partial t}
 \end{equation}</p>
 <p>It is a simple exercise to verify that \( \{X_1, \ldots, X_n, Y_1, \ldots, Y_n, T\} \) is a basis for the <strong>left-invariant vector fields</strong> on \( H_n \). The commutation relations are as follows:</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:21:1">\begin{equation}
 [Y_j, X_k] = 4\delta_{jk} T, \quad [X_j, X_k] = [Y_j, Y_k] = [X_j, T] = [Y_j, T] = 0.
 \end{equation}</p>
 <div class="theorem remark">
@@ -162,15 +174,15 @@ X_j = \frac{\partial}{\partial x_j} + 2y_j \frac{\partial}{\partial t}, \quad Y_
 </section>
 </div>
 <p>We further define the complex vector fields</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:35:1">\begin{equation}
 Z_j = \frac{1}{2}(X_j - iY_j) = \frac{\partial}{\partial z_j} + i \bar{z}_j\frac{\partial}{\partial t}, \quad \overline{Z}_j = \frac{1}{2}(X_j + iY_j) = \frac{\partial}{\partial \overline{z}_j} - iz_j\frac{\partial}{\partial t}
 \end{equation}</p>
 <p>whose commutation relations are</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:39:1">\begin{equation}
 [Z_j, \overline{Z}_k] = -2i\delta_{jk} T, \quad [Z_j, Z_k] = [\overline{Z}_j, \overline{Z}_k] = [Z_j, T] = [\overline{Z}_j, T] = 0,
 \end{equation}</p>
 <p>and the one-form</p>
-<p>\begin{equation}\label{eq5}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:43:1">\begin{equation}\label{eq5}
 \tau = dt + 2 \sum_{j=1}^n (x_j \, dy_j - y_j \, dx_j).
 \end{equation}</p>
 <p>We note that \( \langle \tau, Z_j \rangle = \langle \tau, \overline{Z}_j \rangle = 0 \) for all \( j \). It is immediate that the subbundle \( T^{1,0} \) of \( \mathbb{C}T H_n \) spanned by \( Z_1, \ldots, Z_n \) defines a CR structure on \( H_n \). To compute the Lévi form, we have</p>
@@ -182,11 +194,11 @@ Z_j = \frac{1}{2}(X_j - iY_j) = \frac{\partial}{\partial z_j} + i \bar{z}_j\frac
 <header>Remark</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:52:1" title="Edit remark at source line 52" aria-label="Edit remark in VS Code">Edit</a>
 <section>
 <p>\(\eqref{eq5}\) is equal to (cf. [<a href="#ref-DT2006differential">DT06</a>])</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:54:1">\begin{equation}
     \theta_0 = dt + i \sum_{j=1}^n \left( z^j d\overline{z}^j - \overline{z}^j dz^j \right)
     \end{equation}</p>
 <p>in complex form, and by differentiating it  we obtain</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:58:1">\begin{equation}
 d\theta_0 = 2i \sum_{j=1}^n dz^j \wedge d\overline{z}^j.
 \end{equation}</p>
 </section>
@@ -248,11 +260,11 @@ Q_k(w, w') = \sum_{j=1}^n \varepsilon_j w_j \overline{w}'_j.
 (w, t)(w', t') = (w + w', t + t' + 2\Im Q_k(w, w')).
 \]</p>
 <p>The left-invariant vector field agreeing with \(\frac{\partial}{\partial w_j}\) at the origin is</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:123:1">\begin{equation}
 W_j = \frac{\partial}{\partial w_j} + \varepsilon_j i\overline{w}_j \frac{\partial}{\partial t'},
 \end{equation}</p>
 <p>and \(T_{1,0}\) is the bundle spanned by \(W_1, \ldots, W_n\). In fact, \(W_j = Z_j, j \leq k\), and \(W_j = \overline{Z}_j, j &gt; k\). As above, the Levi form is given by \(\langle W_j, W_l \rangle_L = \varepsilon_j \delta_{jl}\). The geometrical realization of \(H_n\) also has an analogue here: \(H_n\) may be embedded in \(\mathbb{C}^{n+1}\) as the hypersurface</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:127:1">\begin{equation}
 \{\zeta \in \mathbb{C}^{n+1} : \Im  \zeta_0 = Q_k(\zeta', \zeta')\}, \quad \zeta' = (\zeta_1, \ldots, \zeta_n),
 \end{equation}</p>
 <p>via the mapping</p>
@@ -266,11 +278,11 @@ W_j = \frac{\partial}{\partial w_j} + \varepsilon_j i\overline{w}_j \frac{\parti
 <header>Theorem (cf. [<a href="#ref-Joh1982pde">Joh82</a>])</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:138:1" title="Edit theorem at source line 138" aria-label="Edit theorem in VS Code">Edit</a>
 <section>
 <p>Let \(L\) denote the differential operator acting on functions \(u(x,y,z)\) defined by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:140:1">\begin{equation}
 Lu = -u_x - iu_y + 2i(x + iy)u_z. \tag{1.1a}
 \end{equation}</p>
 <p>There exists a function \(F(x,y,z) \in C^\infty(\mathbb{R}^3)\) such that the equation</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Heis.wiki:144:1">\begin{equation}
 Lu = F(x,y,z) \tag{1.1b}
 \end{equation}</p>
 <p>has no solution whose domain is an open set \(\Omega\) in \(\mathbb{R}^3\), with \(u \in C^1(\Omega)\), and \(u_x, u_y, u_z\) Hölder continuous in \(\Omega\).</p>
@@ -282,5 +294,24 @@ Lu = F(x,y,z) \tag{1.1b}
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

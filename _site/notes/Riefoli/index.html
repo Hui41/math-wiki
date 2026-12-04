@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -139,7 +151,7 @@ article .theorem >
 \end{aligned}
 \]</p>
 <p>for some \(\rho&gt;0\). Without loss of generality, one may assume that \(\varphi(U)=D_\rho^{m+k}\). Clearly \(\left.\mathcal{F}^k\right|_U\) induces a local submersion \(\pi_U: U \rightarrow \mathcal{B}_U=\left(\left.\mathcal{F}^k\right|_U\right) / \sim\), which corresponds to the natural projection</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:16:1">\begin{equation}
     \begin{aligned}
         \operatorname{Pr}_m: D_\rho^{m+k} &amp; \rightarrow D_\rho^m \\
         \left(x_1, \ldots, x_m, y_1, \ldots, y_k\right) &amp; \longmapsto\left(x_1, \ldots, x_m\right) .
@@ -148,11 +160,11 @@ article .theorem >
 <p>If \(\mathcal{F}^k\) induces a global submersion from \(M\) to a smooth base manifold \(\mathcal{B}\), it is often called a <strong>simple foliation</strong>. When the foliation consists of 0-dimensional points, \((M, \mathcal{F})\) coincides with \(M\), in which case we say the foliation \((M, \mathcal{F})\) is a <strong>point foliation</strong>.</p>
 <div class="wiki-heading-with-edit"><h1>Transverse structures</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:24:1" title="Edit section at source line 24" aria-label="Edit section in VS Code">Edit</a></div>
 <p>Let \(\left(M^{m+k}, \mathcal{F}^k\right)\) be a foliated manifold with \(k\)-dimensional integrable subbundle \(\mathcal{V}\). There is an exact sequence of vector bundles</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:26:1">\begin{equation}
     0 \longrightarrow \mathcal{V} \longrightarrow T M \xrightarrow{\pi_Q} Q \longrightarrow 0
 \end{equation}</p>
 <p>where the quotient bundle \(Q=T M / \mathcal{V}\) is called the <strong>normal bundle</strong> of the foliation. A vector field \(X\) on \(M\) is said to be <strong>foliated</strong> with respect to \(\mathcal{F}^k\) if \([V, X]\) is tangent to the leaves of \(\mathcal{F}^k\) for any vector field \(V\) tangent to the leaves of \(\mathcal{F}\). Equivalently, the local 1-parameter group of \(X\) preserves the foliation. It is easy to show that in a foliated coordinate chart \(\left(U ; x_1, \ldots, x_m, y_1, \ldots, y_k\right)\), a foliated vector field \(X\) can be expressed as</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:30:1">\begin{equation}
     X=\sum_{\alpha=1}^k A^{\alpha }\left(x_1, \ldots, x_m, y_1, \ldots, y_k\right) \frac{\partial}{\partial y_\alpha}+\sum_{i=1}^m B^{i}\left(x_1, \ldots, x_m\right) \frac{\partial}{\partial x_i},
 \end{equation}</p>
 <p>where \(A^\alpha\) and \(B^i\) are smooth functions of the listed variables. Clearly \(\left.X\right|_U\) projects to a vector field on \(\mathcal{B}_U\), given by</p>
@@ -162,19 +174,19 @@ article .theorem >
 <p>Hence foliated vector fields are locally <strong>projectable vector fields</strong>.</p>
 <p>We now endow the foliated manifold \(\left(M^{m+k}, \mathcal{F}^k\right)\) with a Riemannian metric
 \(g\). Then the tangent bundle of \(M\) admits an orthogonal decomposition</p>
-<p>\begin{equation}\label{eq01}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:41:1">\begin{equation}\label{eq01}
     T M=\mathcal{H} \oplus \mathcal{V},
 \end{equation}</p>
 <p>where \(\mathcal{H}=\mathcal{V}^{\perp}\) is the orthogonal complement of \(\mathcal{V}\) with respect to \(g\). The subbundles \(\mathcal{H}\) and \(\mathcal{V}\) are called the horizontal and vertical bundles of \(\mathcal{F}\), respectively. Let \(\mathfrak{X}(M)\) represent the space of smooth vector fields on \(M\). The sets of smooth sections of \(\mathcal{H}\) and \(\mathcal{V}\) are denoted by \(\mathfrak{X}_{\mathcal{H}}\) and \(\mathfrak{X}_{\mathcal{V}}\), respectively. An element in \(\mathfrak{X}_{\mathcal{H}}\) (respectively \(\mathfrak{X}_{\mathcal{V}}\) ) is known as a horizontal (respectively vertical) vector field. Obviously, restricting \(\pi_Q\) to \(\mathcal{H}\) gives a bundle isomorphism \(\tau: \mathcal{H} \rightarrow Q\). According to the decomposition \(\eqref{eq01}\), we also have the following natural projections</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:45:1">\begin{equation}
     \pi_{\mathcal{H}}: T M \rightarrow \mathcal{H}, \quad \pi_{\mathcal{V}}: T M \rightarrow \mathcal{V},
 \end{equation}</p>
 <p>which are called the horizontal and vertical projections respectively. Defining</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:49:1">\begin{equation}
     g_{\mathcal{H}}=g\left(\pi_{\mathcal{H}}, \pi_{\mathcal{H}}\right), \quad g_{\mathcal{V}}=g\left(\pi_{\mathcal{V}}, \pi_{\mathcal{V}}\right),
 \end{equation}</p>
 <p>one may express \(g\) as</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:53:1">\begin{equation}
     g=g_{\mathcal{H}}+g_{\mathcal{V}} .
 \end{equation}</p>
 <p>Following [<a href="#ref-reinhartFoliatedManifoldsBundleLike1959">Rei59</a>], a Riemannian metric \(g\) on \((M, \mathcal{F})\) is said to be <strong>bundle-like</strong> if the Lie derivative</p>
@@ -237,35 +249,35 @@ Take any vertical vector field \(Z\) along \(\gamma\). Since \(\gamma\) stays or
 <div class="wiki-heading-with-edit"><h1>Fundamental tensors</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:110:1" title="Edit section at source line 110" aria-label="Edit section in VS Code">Edit</a></div>
 <p>Let \(\left(M^{m+k}, \mathcal{F}^k , g\right)\) be a Riemannian foliation and let \(\nabla\) be the Levi-Civita connection of \(g\).
 We now introduce two \(\mathcal{V}\)-valued fundamental tensor fields \(\mathcal{W}\) and \(\mathcal{T}\) on \(M\) that measure the complexity of the Riemannian foliation. The \(\mathcal{W}\)-tensor is the tensor field \(\mathcal{W}: \mathcal{H} \times \mathcal{V} \rightarrow \mathcal{V}\) defined by</p>
-<p>\begin{equation}\label{wten}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:113:1">\begin{equation}\label{wten}
     \mathcal{W}_X U=-\pi_{\mathcal{V}}\left(\nabla_U X\right), \quad X \in \mathfrak{X}_{\mathcal{H}}, \quad U \in \mathfrak{X}_{\mathcal{V}},
 \end{equation}</p>
 <p>and the \(\mathcal{T}\)-tensor is the tensor field \(\mathcal{T}: \mathcal{H} \times \mathcal{H} \rightarrow \mathcal{V}\) given by</p>
-<p>\begin{equation}\label{ttensor}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:117:1">\begin{equation}\label{ttensor}
     \mathcal{T}_X Y=\pi_{\mathcal{V}}\left(\nabla_X Y\right)=\frac{1}{2} \pi_{\mathcal{V}}([X, Y]), \quad X, Y \in \mathfrak{X}_{\mathcal{H}} .
 \end{equation}</p>
 <p>The second equality in \(\eqref{ttensor}\) is shown in [<a href="#ref-gromollMetricFoliationsCurvature2009a">GW09</a>] by using the Koszul formula (see the proof of Theorem 1.2.1 in [<a href="#ref-gromollMetricFoliationsCurvature2009a">GW09</a>]). This implies that \(\mathcal{T}\) is anti-symmetric with respect to \(X\) and \(Y\). Notice that \(\mathcal{W}_X\) is just the Weingarten transformation of a leaf in the direction \(X\). If we define an \(\mathcal{H}\)-valued tensor \(\mathcal{S}: \mathcal{V} \times \mathcal{V} \rightarrow \mathcal{H}\) by</p>
-<p>\begin{equation}\label{eq10}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:121:1">\begin{equation}\label{eq10}
     \mathcal{S}(U, V)=\pi_{\mathcal{H}}\left(\nabla_U V\right), \quad U, V \in \mathfrak{X}_{\mathcal{V}}
 \end{equation}</p>
 <p>then</p>
-<p>\begin{equation}\label{eq11}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:125:1">\begin{equation}\label{eq11}
     g\left(\mathcal{W}_X U, V\right)=g(\mathcal{S}(U, V), X) .
 \end{equation}</p>
 <p>Consequently \(\mathcal{W} \equiv 0\), or equivalently \(\mathcal{S} \equiv 0\) if and only if the leaves are totally geodesic, in which case the Riemannian foliation is referred to as totally geodesic. Clearly \(\mathcal{T} \equiv 0\) if and only if the horizontal distribution \(\mathcal{H}\) is integrable (in which case the foliation is said to be <strong>ﬂat</strong>).</p>
 <p>One may extend \(\mathcal{W}, \mathcal{S}\) and \(\mathcal{T}\) to the entire tangent bundle \(T M\) by defining</p>
-<p>\begin{equation}\label{eq12}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:131:1">\begin{equation}\label{eq12}
     \begin{aligned}
         \mathcal{W}_X Y &amp; =\mathcal{W}_{\pi_{\mathcal{H}}(X)} \pi_{\mathcal{V}}(Y), \quad \mathcal{S}(X, Y)=\mathcal{S}\left(\pi_{\mathcal{V}}(X), \pi_{\mathcal{V}}(Y)\right) \\
         \mathcal{T}_X Y &amp; =\mathcal{T}_{\pi_{\mathcal{H}}(X)} \pi_{\mathcal{H}}(Y)
     \end{aligned}
 \end{equation}</p>
 <p>for any \(X, Y \in T M\). Then \(\mathcal{W}, \mathcal{S}\) and \(\mathcal{T}\) become smooth tensor fields on \(M\). The mean curvature vector field of the foliation is a global horizontal vector field \(\kappa\) defined by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:138:1">\begin{equation}
 \kappa=\operatorname{tr}_g \mathcal{S}.
 \end{equation}</p>
 <p>According to [<a href="#ref-gromollMetricFoliationsCurvature2009a">GW09</a>], the tensor fields \(\mathcal{W}\) and \(\mathcal{T}\) essentially determine the geometry of the Riemannian foliation. From the geometry of submanifolds, we know that \(\mathcal{W}_X\) is self-adjoint with respect to \(g\) for any \(X \in T M\). The adjoint of \(\mathcal{T}_X\) for any \(X \in T M\) is defined by ([<a href="#ref-gromollMetricFoliationsCurvature2009a">GW09</a>])</p>
-<p>\begin{equation}\label{eq14}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:143:1">\begin{equation}\label{eq14}
     g\left(\mathcal{T}_X^* Y, Z\right)=g\left(Y, \mathcal{T}_X Z\right), \quad Y, Z \in T M .
 \end{equation}</p>
 <p>Using \(\eqref{ttensor}\), \(\eqref{eq12}\) and \(\eqref{eq14}\), it is easy to see that \(\mathcal{T}^*\) is an \(\mathcal{H}\)-valued tensor field on \(M\).</p>
@@ -280,7 +292,7 @@ We now introduce two \(\mathcal{V}\)-valued fundamental tensor fields \(\mathcal
 \operatorname{span}\left\{e_i\right\}_{i=1}^m=\mathcal{H}, \quad \operatorname{span}\left\{e_\alpha\right\}_{\alpha=m+1}^{m+k}=\mathcal{V} .
 \]</p>
 <p>Such a frame field is referred to as an <strong>adapted frame field</strong> for the foliation. Using an adapted frame field, the mean curvature vector can be expressed by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:157:1">\begin{equation}
     \kappa=\sum_{\alpha=m+1}^{m+k} \mathcal{S}\left(e_\alpha, e_\alpha\right)=\sum_{\alpha=m+1}^{m+k} \pi_{\mathcal{H}}\left(\nabla_{e_\alpha} e_\alpha\right).
 \end{equation}</p>
 <p>Recall that a <strong>basic vector field</strong> in \((M, \mathcal{F} , g)\) is one that is both horizontal and foliated. From the above discussion, we know that there is a local Riemannian submersion \(\pi_U:(U, g) \rightarrow\left(\mathcal{B}_U, h\right)\) around each point \(p\) in \(M\). If \(\bar{X}\) is a vector field on \(\mathcal{B}_U\), then there exists a unique basic lift of \(\bar{X}\), which is a smooth vector field \(X\) on \(U\) such that \(X\) is horizontal and \(d \pi_U(X)=\bar{X}\). Let \(\left\{\bar{e}_i\right\}_{i=1}^m\) be a local orthonormal frame field around \(\bar{p}=\pi_U(p)\) in \(\left(\mathcal{B}_U, b\right)\), and let \(\left\{e_i\right\}_{i=1}^m\) be the basic lift of \(\left\{\bar{e}_i\right\}_{i=1}^m\) with respect to \(\pi_U\). Then \(\left\{e_i\right\}_{i=1}^m\) is a local orthonormal frame field of \(\mathcal{H}\) in \(U\).</p>
@@ -294,7 +306,7 @@ Let \((M, \mathcal{F} , g)\) be a Riemannian foliation with Levi-Civita connecti
 </section>
 </div>
 <p>One can always find an orthonormal frame field \(\left\{\bar{e}_i\right\}_{i=1}^m\) in the Riemannian manifold \(\left(\mathcal{B}_U, h\right)\) such that \(\left(\nabla^{\mathcal{B}} \bar{e}_i\right)_{\bar{p}}=0\). It follows from Lemma <a class="wiki-crossref" data-wiki-ref="lem1" href="#">??</a> that around any point \(p \in M\), there exists an adapted frame field \(\left\{e_A\right\}_{A=1}^{m+k}\) such that \(e_i\, (1 \leq\) \(i \leq m)\) is basic, and</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:169:1">\begin{equation}
     \pi_{\mathcal{H}}\left(\nabla_X e_i\right)_p=0, \quad 1 \leq i \leq m,
 \end{equation}</p>
 <p>for any \(X \in \mathcal{H}_p\). Such an adapted frame field will be useful for computations in Riemannian foliations.</p>
@@ -332,7 +344,7 @@ Let \((M, \mathcal{F} , g)\) be a Riemannian foliation with Levi-Civita connecti
 <section>
 <p>Let \(\pi : M^{m+k} \to \mathcal{B}^k\) be a Riemannian submersion, \(p \in M\), \(x,y \in \mathcal{H}_p\) and \(u,v \in \mathcal{V}_p\).<br />
 Then the following relations of sectional curvatures hold:</p>
-<p>\begin{equation}\label{oneil}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Riefoli.wiki:199:1">\begin{equation}\label{oneil}
          \begin{aligned}
             K_{\bar x, \bar y}=&amp;K_{x,y}+3|\mathcal{T}_xy|^2\\
             K_{u,v}^F=&amp;K_{u,v}+\mathcal{S}(u,u)\mathcal{S}(v,v)-\mathcal{S}^2(u,v)\\
@@ -365,5 +377,24 @@ Then the following relations of sectional curvatures hold:</p>
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

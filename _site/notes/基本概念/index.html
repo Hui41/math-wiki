@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -129,7 +141,7 @@ article .theorem >
       <nav><div class="wiki-breadcrumbs" aria-label="Breadcrumb"><span class="breadcrumb-separator"><a class="wiki-home-link" href="/notes/">All notes</a> › </span><span class="breadcrumb-current" aria-current="page">基本概念：调和映射</span></div></nav>
       <h1>基本概念：调和映射</h1>
       <article><p>设 \((M,g)\) 和 \((N,h)\) 为两个黎曼流形，\(\phi\colon M\to N\) 为光滑映射，其能量为</p>
-<p>\begin{equation}\label{energy}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5.wiki:11:1">\begin{equation}\label{energy}
 E(\phi)=\int_M \frac12 |d\phi|^2\,dv_g.
 \end{equation}</p>
 <div class="theorem exercise">
@@ -147,7 +159,7 @@ E(\phi)=\int_M \frac12 |d\phi|^2\,dv_g.
 <div class="theorem proposition">
 <header>命题（第一变分公式）</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5.wiki:23:1" title="Edit proposition at source line 23" aria-label="Edit proposition in VS Code">Edit</a>
 <section>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5.wiki:24:1">\begin{equation}
 \left.\frac{dE(\phi_t)}{dt}\right|_{t=0}=-\int_M\la v,\tau(\phi)\ra\,dv_g.
 \end{equation}</p>
 </section>
@@ -171,5 +183,24 @@ E(\phi)=\int_M \frac12 |d\phi|^2\,dv_g.
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

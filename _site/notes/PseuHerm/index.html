@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -131,7 +143,7 @@ article .theorem >
       <article><div class="wiki-heading-with-edit"><h1>Preliminaries</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:3:1" title="Edit section at source line 3" aria-label="Edit section in VS Code">Edit</a></div>
 <p>Let \(M^{2m+1}\) be a \((2m+1)\)-dimensional smooth orientable manifold. A <em>CR structure</em> on \(M^{2m+1}\) is a complex rank-\(m\) subbundle \(H^{1,0} \) of \( 
 T(M)\otimes \mathbb{C}\) with the following properties</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:7:1">\begin{equation}
 \label{1.1}   
 \begin{aligned}
        &amp;  H^{1,0} \cap H^{0,1}  = \{0\}, \quad H^{0,1}  = \overline{H^{1,0} } \notag \\
@@ -170,7 +182,7 @@ sections. Any such a section \(\theta \in \Gamma (E\backslash \{0\})\) is
 referred to as a <em>pseudo-Hermitian 1-form</em> on \(M\).</p>
 <p>Given a pseudo-Hermitian \(1\)-form \(\theta \) on \(M\), we have the <em>Levi form</em> \( 
 L_{\theta }\) corresponding to \(\theta \), which is defined by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:46:1">\begin{equation}
 L_{\theta }(X,Y)=d\theta (X,J_{b}Y)  \label{1.2}
 \end{equation}</p>
 <p>for any \(X,Y\in H \). The second condition in \eqref{1.1} implies that \( 
@@ -193,7 +205,7 @@ L_{\theta}(Z, \overline{W})=-i(d \theta)(Z, \overline{W}):=G_{\theta }(Z, \overl
 <p>Let \((M^{2m+1},H^{1,0} , \theta )\) be a pseudo-Hermitian manifold. Clearly \( 
 \theta \) is a contact form. Thus there is a unique vector field \(\xi \in
 \Gamma (T(M))\), called the <em>Reeb vector field</em>, such that</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:68:1">\begin{equation}
 \label{1.3}
 \theta (\xi )=1\quad i_{\xi }d\theta =0 , 
 \end{equation}</p>
@@ -202,7 +214,7 @@ collection of all its integral curves forms an oriented one-dimensional
 foliation \(\mathcal{F}_{\xi }\) on \(M\), which is called the <em>Reeb
 foliation</em>. The first condition in \eqref{1.3} implies that \(\xi \) is
 transversal to \(H \). Therefore \(T(M)\) admits a decomposition</p>
-<p>\begin{equation}\label{1.4}    
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:77:1">\begin{equation}\label{1.4}    
 T(M)=H \oplus V_{\xi },  
 \end{equation}</p>
 <p>where \(V_{\xi }:= 
@@ -213,18 +225,18 @@ vertical distributions respectively. Let \(\pi _{H}:TM\rightarrow H \) and \(
 \pi _{V}:TM\rightarrow V_{\xi }\) be the natural projections associated with
 the direct sum decomposition \eqref{1.4}. In terms of \(\theta \), the Levi
 form \(L_{\theta }\) can be extended to a Riemannian metric</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:88:1">\begin{equation}
 g_{\theta }=L_{\theta }(\pi _{H},\pi _{H})+\theta \otimes \theta,  \label{1.5}
 \end{equation}</p>
 <p>which is called the Webster metric. It is convenient to extend the complex
 structure \(J_{b}\) on \(H \) to an endomorphism \(J\) of \(T(M)\) by requiring
 that</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:94:1">\begin{equation}
 J\mid _{H }=J_{b}~\text{  and  }~J\mid _{V_{\xi }}=0 , \label{1.6}
 \end{equation}</p>
 <p>where \(\mid \) denotes the fiberwise restriction.
 Define the \(2\)-form \(\Omega\) by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:99:1">\begin{equation}
     \Omega(X,Y):=g_{\theta}(X,JY)=-d \theta (X,Y).
  \end{equation}</p>
 <p>It is known that there exists a unique linear connection \(\nabla \) on \( 
@@ -265,7 +277,7 @@ for any \(X\in \Gamma (TM)\);</p>
 </div>
 <p>One important partial component of \(T_{\nabla }\) is the pseudo-Hermitian
 torsion \(\tau \) given by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:139:1">\begin{equation}
 \tau (X)=T_{\nabla }(\xi ,X)  \label{1.7}
 \end{equation}</p>
 <p>for any \(X\in TM\). Then \((M,H^{1,0} ,\theta )\) is said to be <em>Sasakian</em> if \(\tau =0\).</p>
@@ -278,7 +290,7 @@ that</p>
 \end{equation*}</p>
 <p>Such a frame field \(\{e_{A}\}_{A=0}^{2m}\) is referred to as an adapted frame
 field \(M\). Set</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:153:1">\begin{equation}
 \eta _{j}=\frac{1}{\sqrt{2}}\left( e_{j}-\sqrt{-1}Je_{j}\right) , \quad 
 \eta _{\bar{j}}=\overline{\eta _{j}} \quad (j=1,...,m).
 \label{1.8}
@@ -286,7 +298,7 @@ field \(M\). Set</p>
 <p>Let \(\{\theta ^{j}\}_{j =1}^{m}\) be the dual frame field of \(\{\eta
 _{j}\}_{j=1}^{m}\). By the properties of the Tanaka-Webster connection \( 
 \nabla \), we have (cf. [<a href="#ref-DT2006differential">DT06</a>])</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:161:1">\begin{equation}
 \nabla \xi =0, \quad\nabla \eta _{j}=\theta _{j}^{i}\otimes \eta _{i} 
 \quad \nabla \eta _{\overline{j}}=\theta _{\overline{j}}^{\overline{i} 
 }\otimes \eta _{\overline{i}} , \label{1.9}
@@ -295,7 +307,7 @@ _{j}\}_{j=1}^{m}\). By the properties of the Tanaka-Webster connection \(
 the frame field. Since</p>
 <p>\[\tau (H^{1,0} )\subset H^{0,1} ,\]</p>
 <p>one may write</p>
-<p>\begin{eqnarray}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:170:1">\begin{eqnarray}
 \tau &amp;=&amp;\tau ^{i}\eta _{i}+\tau ^{\overline{i}}\eta _{\overline{i}}  \notag
 \\
 &amp;=&amp;A_{\overline{j}}^{i}\theta ^{\overline{j}}\otimes \eta _{i}+A_{j}^{ 
@@ -315,7 +327,7 @@ Writing \(A_{ij}=A(\eta_i,\eta_j)\) and \(h_{i \bar j}=g_{\theta }(\eta_i,\eta_{
 <p>From [<a href="#ref-We1978pseudo">Web78</a>], we know that \(\{\theta ,\theta ^{i},\theta_{j}^{i}\}\)
 satisfy the following structure equations (cf. also § 1.4 in [<a href="#ref-DT2006differential">DT06</a>]
 )</p>
-<p>\begin{eqnarray}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:189:1">\begin{eqnarray}
 d\theta &amp;=&amp;2\sqrt{-1}\theta ^{i}\wedge \theta ^{\overline{i}}\text{,}  \notag
 \\
 d\theta ^{i} &amp;=&amp;-\theta _{j}^{i}\wedge \theta ^{j}+A_{\bar{j} 
@@ -324,7 +336,7 @@ d\theta _{j}^{i} &amp;=&amp;-\theta _{k}^{i}\wedge \theta _{j}^{k}+\Pi _{j}^{i}
 \notag
 \end{eqnarray}</p>
 <p>with</p>
-<p>\begin{eqnarray}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:198:1">\begin{eqnarray}
 \Pi _{j}^{i} &amp;=&amp;2\sqrt{-1}(\theta ^{i}\wedge \tau ^{\overline{j}}-\tau
 ^{i}\wedge \theta ^{\overline{j}})+R_{jk\bar{l}}^{i}\theta ^{k}\wedge
 \theta ^{\overline{l}}  \notag \\
@@ -354,11 +366,11 @@ the divergence and codifferential respectively.</p>
 <header>Proposition (Relation with Levi-Civita connection)</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:225:1" title="Edit proposition at source line 225" aria-label="Edit proposition in VS Code">Edit</a>
 <section>
 <p>Let \(\nabla ^{\theta }\) be the Levi-Civita connection of Webster metric, then</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:227:1">\begin{equation}
         \nabla ^{\theta }=\nabla +(\Omega -A) \xi +\tau  \otimes \theta +2 \theta \odot  J 
     \end{equation}</p>
 <p>and</p>
-<p>\begin{equation}\label{15}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:231:1">\begin{equation}\label{15}
      \trace_{g_{\theta }}(\nabla ^{\theta }-\nabla )=\trace_{G_{\theta }}(\nabla ^{\theta }-\nabla )=0. 
    \end{equation}</p>
 <p>In particular, for any \(X,Y \in \mathfrak{X}_{\mathcal{H}}\),</p>
@@ -464,7 +476,7 @@ where</p>
 <header>Proposition (Stokes&#x27; formulas)</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:312:1" title="Edit proposition at source line 312" aria-label="Edit proposition in VS Code">Edit</a>
 <section>
 <p>If at least one of the smooth functions \(a,b\) has compact support, then</p>
-<p>\begin{equation}\label{eq:laplacian-symmetry}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:314:1">\begin{equation}\label{eq:laplacian-symmetry}
 		\begin{aligned}
 			\int_Ma\,\Delta b\dd&amp;=-\int_M\ip{da}{db}\dd=\int_Mb\,\Delta a\dd,\\
 			\int_Ma\,\Delta_bb\dd&amp;=-\int_M\ip{d_Ha}{d_Hb}\dd,\\
@@ -477,16 +489,16 @@ where</p>
 <header>Proposition</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:323:1" title="Edit proposition at source line 323" aria-label="Edit proposition in VS Code">Edit</a>
 <section>
 <p>Put \(D=\nabla ^{\theta }\) and</p>
-<p>\begin{equation}\label{eq:Z-def}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:325:1">\begin{equation}\label{eq:Z-def}
 			\mathsf Z=\Delta^{D }\xi+\ricci_g^\sharp\xi,\qquad
 			\Delta^D=\sum_\mu\bigl(D_{e_\mu}D_{e_\mu}-D_{D_{e_\mu}e_\mu}\bigr),
 		\end{equation}</p>
 <p>where \(\ricci_g^\sharp\) is the Ricci endomorphism of \(g\), and \(\di_g\tau=\sum_\mu(D_{e_\mu}\tau)e_\mu\). Then</p>
-<p>\begin{equation}\label{eq:z-div}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:330:1">\begin{equation}\label{eq:z-div}
 			\mathsf Z=2\di_g\tau,
 		\end{equation}</p>
 <p>and for horizontal \(X\),</p>
-<p>\begin{equation}\label{eq:reeb-curvature}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/PseuHerm.wiki:334:1">\begin{equation}\label{eq:reeb-curvature}
 			R^{\theta }(X,\xi)\xi=X-2J\tau X-\tau^2X-(\nabla_\xi\tau)X .
 		\end{equation}</p>
 </section>
@@ -550,5 +562,24 @@ R_{k\bar{l}}=R_{\bar{l}k}.
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

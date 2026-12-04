@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -161,7 +173,7 @@ In this section, we make a few words for a rule of calculating wedge product.</p
 <p>The factor \(1/k!\) in the definition of \(\operatorname{Alt}\) is easy to explain. The sum contains exactly \(k!\) terms, so \(\operatorname{Alt}\) is an average over all permutations. This normalization also ensures that \(\operatorname{Alt}\) leaves alternating tensors unchanged.</p>
 <p>The coefficient in the wedge product is less obvious. At first glance it looks like an ordinary normalizing constant chosen to make formulas tidy. On closer inspection, however, it is exactly the binomial coefficient \(\binom{k+l}{k}\). This observation explains the phenomenon above.</p>
 <p>Combining the two formulas, we obtain</p>
-<p>\begin{equation}\label{eqm1}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:42:1">\begin{equation}\label{eqm1}
   \omega \wedge \eta=\frac{1}{k !\, l !}  \sum_{\sigma \in S_{k+l}}(\operatorname{sgn} \sigma)\left({ }^{\sigma} (\omega\otimes\eta)\right).
 \end{equation}</p>
 <p>Evaluate the right-hand side of \eqref{eqm1} on \(k+l\) vectors. Each permutation \(\sigma\) splits these vectors into two groups. The first \(k\) vectors are fed into \(\omega\), and the remaining \(l\) vectors are fed into \(\eta\). This gives the following counting.</p>
@@ -198,7 +210,7 @@ g^{i_1j_1}\cdots g^{i_pj_p}
 \beta_{j_1\cdots j_p}.
 \]</p>
 <p>Recall, by definition, \(\beta^\sharp\) is the unique vector field satisfying</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:78:1">\begin{equation}
     g(\beta^\sharp,X)=\beta(X)
 \end{equation}</p>
 <p>for every vector field \(X\).
@@ -221,17 +233,17 @@ The corresponding \(p\)-vector is</p>
 \det(\delta^{i_a}_{j_b}).
 \]</p>
 <p>For a decomposable \(p\)-vector, the natural pairing is defined by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:102:1">\begin{equation}
     \alpha(X_1\wedge\cdots\wedge X_p)
 =
 \alpha(X_1,\ldots,X_p).
 \end{equation}</p>
 <p>Using this, one shows</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:108:1">\begin{equation}
     g(\alpha ,\beta )=g(\alpha ^{\#},\beta ^{\#}).
 \end{equation}</p>
 <p>This is</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:112:1">\begin{equation}
 \langle\alpha,\beta\rangle
 =
 \frac1{p!}
@@ -244,7 +256,7 @@ g^{i_1j_1}\cdots g^{i_pj_p}
 <header>Proposition</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:122:1" title="Edit proposition at source line 122" aria-label="Edit proposition in VS Code">Edit</a>
 <section>
 <p>Let \(\alpha \) be \(1\)-form, then</p>
-<p>\begin{equation}\label{6}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:124:1">\begin{equation}\label{6}
          \la \alpha \wedge \omega  , \eta   \ra= \la \omega  , \iota _{\alpha ^{\#}} \eta  \ra 
     \end{equation}</p>
 <p>for forms \(\omega  \) and \(\eta  \) of the appropriate degrees.</p>
@@ -394,7 +406,7 @@ g^{st}
 <header>Proposition</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:268:1" title="Edit proposition at source line 268" aria-label="Edit proposition in VS Code">Edit</a>
 <section>
 <p>We have</p>
-<p>\begin{equation}\label{7}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:270:1">\begin{equation}\label{7}
         d^\nabla=\sum_i e^i\wedge\nabla_{e_i}, \qquad \delta^\nabla
         =
         -\sum_i\iota_{e_i}\nabla_{e_i}.
@@ -547,7 +559,7 @@ A\in\Gamma_c(T^*M\otimes S).
 <header>Proposition</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:398:1" title="Edit proposition at source line 398" aria-label="Edit proposition in VS Code">Edit</a>
 <section>
 <p>We have</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:400:1">\begin{equation}
         \nabla^*A
         =-\sum_{i=1}^n\bigl(\nabla^{T^*M\otimes S}_{e_i}A\bigr)(e_i).
     \end{equation}</p>
@@ -602,7 +614,7 @@ u,
 \end{aligned}
 \]</p>
 <p>We conclude that</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:453:1">\begin{equation}
     \nabla^*A
 =
 -\sum_i
@@ -622,7 +634,7 @@ A(\nabla_{e_i}^{LC}e_i).
 \end{aligned}
 \]</p>
 <p>Thus another useful formula is</p>
-<p>\begin{equation}\label{10}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:474:1">\begin{equation}\label{10}
     \nabla^*A
 =
 -\sum_i
@@ -652,7 +664,7 @@ A(e_i)=\nabla_{e_i}u.
 \end{aligned}
 \]</p>
 <p>Hence</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/BundForm.wiki:504:1">\begin{equation}
     \nabla^*\nabla u
 =
 -\sum_{i=1}^n
@@ -698,5 +710,24 @@ The induced connection on \(E\)-valued \(p\)-forms is</p>
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

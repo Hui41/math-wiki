@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -132,7 +144,7 @@ article .theorem >
 <p>For references, see [<a href="#ref-Axl2001harm">ABR01</a>], [<a href="#ref-GT2001pde2o">GT01</a>], [<a href="#ref-jost2013">Jos13</a>].</p>
 <p><strong>Problem</strong>.
 Consider</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Lap.wiki:10:1">\begin{equation}
 		\Delta u=0 \text { in } \Omega \quad \text{or} \quad \Delta u=f \text { in } \Omega.
 	\end{equation}</p>
 <div class="theorem remark">
@@ -161,7 +173,7 @@ Consider</p>
 <header>Definition</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Lap.wiki:27:1" title="Edit definition at source line 27" aria-label="Edit definition in VS Code">Edit</a>
 <section>
 <p>The fundamental solution in \(\rr^d\) is given by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Lap.wiki:29:1">\begin{equation}
 		\Gamma(x, y)=\Gamma(|x-y|):= \begin{cases}\frac{1}{2 \pi} \log |x-y| &amp; \text { for } d=2 \\ \frac{1}{d(2-d) \omega_{d}}|x-y|^{2-d} &amp; \text { for } d&gt;2\end{cases}
 	\end{equation}</p>
 <p>Here \(\omega _d \) is the volume of unit ball in \(\rr^d\).</p>
@@ -171,7 +183,7 @@ Consider</p>
 <header>Theorem</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Lap.wiki:35:1" title="Edit theorem at source line 35" aria-label="Edit theorem in VS Code">Edit</a>
 <section>
 <p>Assume \(u \in C^{2}(\bar{\Omega}), y\in \Omega\). Then</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Lap.wiki:37:1">\begin{equation}
 		u(y)=\int_{\partial \Omega}\left\{u(x) \frac{\partial \Gamma}{\partial v_{x}}(x, y)-\Gamma(x, y) \frac{\partial u}{\partial v}(x)\right\} d S(x)+\int_{\Omega} \Gamma(x, y) \Delta u(x) \mathrm{d} x
 	\end{equation}</p>
 </section>
@@ -292,5 +304,24 @@ Then \(\{u_n\}\) locally converges to a harmonic function.</p>
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -177,7 +189,7 @@ g^{i_1j_1}\cdots g^{i_pj_p}
 \beta_{j_1\cdots j_p}.
 \]</p>
 <p>Recall, by definition, \(\beta^\sharp\) is the unique vector field satisfying</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/UniConti.wiki:56:1">\begin{equation}
     g(\beta^\sharp,X)=\beta(X)
 \end{equation}</p>
 <p>for every vector field \(X\).
@@ -200,17 +212,17 @@ The corresponding \(p\)-vector is</p>
 \det(\delta^{i_a}_{j_b}).
 \]</p>
 <p>For a decomposable \(p\)-vector, the natural pairing is defined by</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/UniConti.wiki:80:1">\begin{equation}
     \alpha(X_1\wedge\cdots\wedge X_p)
 =
 \alpha(X_1,\ldots,X_p).
 \end{equation}</p>
 <p>Using this, one shows</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/UniConti.wiki:86:1">\begin{equation}
     g(\alpha ,\beta )=g(\alpha ^{\#},\beta ^{\#}).
 \end{equation}</p>
 <p>This coincides with</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/UniConti.wiki:90:1">\begin{equation}
 \langle\alpha,\beta\rangle
 =
 \frac1{p!}
@@ -389,7 +401,7 @@ d^\nabla\sigma=\sum_i e^i\wedge\nabla_{e_i}\sigma,\qquad
 \]</p>
 <p>so \(D=d^\nabla+\delta^\nabla\). For \(\sigma\) of pure degree \(p\), \(d^\nabla\sigma\) and
 \(\delta^\nabla\sigma\) have degrees \(p+1\) and \(p-1\), hence are pointwise orthogonal:</p>
-<p>\begin{equation}\label{eq:pyth}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/UniConti.wiki:268:1">\begin{equation}\label{eq:pyth}
 |D\sigma|^2=|d^\nabla\sigma|^2+|\delta^\nabla\sigma|^2 .
 \end{equation}</p>
 <p>For \(E\) the trivial line bundle this is the operator \(d+d^*\) of [<a href="#ref-EL78">EL78</a>].</p>
@@ -410,7 +422,7 @@ connection, with \(D=\sqrt2(\bar\partial_E+\bar\partial_E^*)\)
 <p>\begin{thmA}
 Let \(\cS\) be a Dirac bundle over a connected Riemannian manifold \(M\), and let
 \(u\in W^{1,2}_\loc(M;\cS)\) satisfy</p>
-<p>\begin{equation}\label{eq:hyp}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/UniConti.wiki:287:1">\begin{equation}\label{eq:hyp}
 |Du|\le V\,|u|\qquad\text{a.e. on }M,
 \end{equation}</p>
 <p>for some \(V\in L^\infty_\loc(M)\). If \(u=0\) a.e.\ on a nonempty open subset of \(M\),
@@ -457,5 +469,24 @@ used in [<a href="#ref-EL78">EL78</a>], and it is what we prove.</p>
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>

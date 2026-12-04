@@ -112,6 +112,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -206,6 +218,65 @@ def source_link(file, line, category):
     )
 
 
+# Match the same top-level display forms as build.py.  Skipping whole
+# unnumbered displays and TikZ blocks prevents nested TeX from being matched.
+DISPLAY_SOURCE = re.compile(
+    r'\$\$.*?\$\$|\\\[.*?\\\]|'
+    r'\\begin\{(tikzpicture|tikzcd|equation\*?|align\*?|gather\*?|multline\*?|eqnarray\*?)\}'
+    r'.*?\\end\{\1\}', re.S
+)
+DISPLAY_HTML = re.compile(
+    r'(<p>)(\\begin\{(equation|align|gather|multline|eqnarray)\}'
+    r'.*?\\end\{\3\})(</p>)', re.S
+)
+
+EQUATION_SCRIPT = r"""<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>"""
+
+
+def annotate_equations(body, source_file):
+    source = source_file.read_text(encoding='utf-8')
+    # The builder preserves the mathematical source verbatim (apart from HTML
+    # escaping). Match on the entire block rather than assuming equal counts.
+    locations = {}
+    for match in DISPLAY_SOURCE.finditer(source):
+        kind = match.group(1)
+        if not kind or kind.endswith('*') or kind in ('tikzpicture', 'tikzcd'):
+            continue
+        tex = match.group(0)
+        line = source.count('\n', 0, match.start()) + 1
+        locations.setdefault(tex, []).append(line)
+
+    def add_source(match):
+        tex = html.unescape(match.group(2))
+        lines = locations.get(tex)
+        if not lines:
+            return match.group(0)
+        line = lines.pop(0)
+        url = 'vscode://file' + quote(str(source_file.resolve()), safe='/') + f':{line}:1'
+        return ('<p data-wiki-equation-source="' + html.escape(url, quote=True) + '">'
+                + match.group(2) + match.group(4))
+
+    return DISPLAY_HTML.sub(add_source, body)
+
+
 # ==========================================
 # 5. Annotate generated HTML
 # ==========================================
@@ -258,6 +329,8 @@ def annotate(
         article.group(2)
     )
 
+    body = annotate_equations(body, source_file)
+
     # -------------------------------
     # Theorem environment links
     # -------------------------------
@@ -297,9 +370,12 @@ def annotate(
         document[article.end(2):]
     )
 
+    if 'data-wiki-equation-source=' in body and 'wiki-equation-jump' not in result:
+        result = re.sub(r"</body\s*>", lambda m: EQUATION_SCRIPT + "\n" + m.group(0), result, count=1, flags=re.I)
+
     # Inject CSS only once.
     if (
-        (h_added or e_added) and
+        (h_added or e_added or 'data-wiki-equation-source=' in body) and
         "wiki-section-jump-css" not in result
     ):
         result = re.sub(

@@ -74,6 +74,18 @@ article .theorem > .wiki-source-jump {
     white-space: nowrap;
 }
 
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
 /* Hover and keyboard focus */
 
 article .wiki-heading-with-edit >
@@ -152,7 +164,7 @@ article .theorem >
 <header>Theorem (Heinz)</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:15:1" title="Edit theorem at source line 15" aria-label="Edit theorem in VS Code">Edit</a>
 <section>
 <p>Let \(r \leq 1 \) and \(u \) vanishes outside a compact set contained in \(0&lt;|x|&lt;r \), then</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:17:1">\begin{equation}
   cr^2 \int_{|x|&lt;r} |x|^{-2 \alpha } |\Delta u|^2 dx \geq \int_{|x|&lt;r} |x|^{- 2 \alpha } \left[ \sum_{i=1}^n |\frac{\partial u}{\partial x^i} |^2+|u|^2 \right] dx.
  \end{equation}</p>
 </section>
@@ -207,7 +219,7 @@ But you can find it  in <a href="https://archive.org/details/antiinvariantsub000
 <div class="theorem proposition">
 <header>Proposition (Bochner formula)</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:67:1" title="Edit proposition at source line 67" aria-label="Edit proposition in VS Code">Edit</a>
 <section>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:68:1">\begin{equation}
    \frac{1}{2} \lap_f |\nabla u|^2=|\hess u|^2+\la \nabla u, \nabla \lap_f u\ra+\ricci_f(\nabla u,\nabla u). 
  \end{equation}</p>
 </section>
@@ -231,7 +243,7 @@ But you can find it  in <a href="https://archive.org/details/antiinvariantsub000
    =&amp; 2 \la \nabla u,\nabla \la \nabla u,\nabla f \ra  \ra- \nabla u \cdot \la \nabla u,\nabla f \ra.
 \end{aligned}  \]</p>
 <div class="wiki-heading-with-edit"><h1>\(f\)-pseudoharmonic maps</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:92:1" title="Edit section at source line 92" aria-label="Edit section in VS Code">Edit</a></div>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:94:1">\begin{equation}
     E_{b,f}(u)=\frac{1}{2}\int_{M}|d_b u|^2 e^{-f} dv_{\theta }
 \end{equation}</p>
 <p>(<strong>The first variation formula.</strong>)</p>
@@ -258,11 +270,11 @@ Then</p>
     =&amp; - \int_{M}\la V, \tau _b (u) -du(\nabla _b f)\ra e^{-f}dv_\theta .
 \end{aligned}  \]</p>
 <p>Thus \(u\) is \(f\)-pseudoharmonic iff</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:123:1">\begin{equation}
     \tau _b (u) -du(\nabla _b f)=0,
 \end{equation}</p>
 <p>or, locally,</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:127:1">\begin{equation}
     u_{ii }^{\alpha  }-f_i u_{i }^{\alpha }=0, \quad \forall \alpha .
 \end{equation}</p>
 <p>(<strong>Bochner formula</strong>)</p>
@@ -284,7 +296,7 @@ Then</p>
 <header>Theorem (Huber)</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:149:1" title="Edit theorem at source line 149" aria-label="Edit theorem in VS Code">Edit</a>
 <section>
 <p>Let \(M\) be a connected open Riemann surface and let \(\mathrm{d}s^2\) be a complete conformal Riemannian metric( This metric can be expressed as \(\eqref{eq1}\) locally.) of class \(C^\infty\) on \(M\). If the integral</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:151:1">\begin{equation}
     \int_M K^- \mathrm{d}\sigma
 \end{equation}</p>
 <p>is finite, then \(M\) is homeomorphic to the interior of a compact surface with boundary.</p>
@@ -296,7 +308,7 @@ Then</p>
 ds^2 = E(\xi, \eta)d\xi^2 + 2F(\xi, \eta)d\xi d\eta + G(\xi, \eta)d\eta^2,
 \]</p>
 <p>where \( \xi \) and \( \eta \) denoting local parameters. If \( E \), \( F \) and \( G \) are sufficiently regular, then it is possible to introduce (local) <em>isothermic parameters</em>, i.e., there exists a coordinate transformation \( x = x(\xi, \eta) \), \( y = y(\xi, \eta) \) such that \( E = G &gt; 0 \), \( F = 0 \) in the \( (x, y) \)-parameter system. Then we can write</p>
-<p>\begin{equation}\label{eq1}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:164:1">\begin{equation}\label{eq1}
     ds^2 = e^{2u(x,y)}(dx^2 + dy^2) = e^{2u} |dz|^2,
 \end{equation}</p>
 <p>putting \( z = x + iy \). Such a transformation always exists, for example, when \( E \), \( F \) and \( G \) are of class \( C^3 \), and in this case the corresponding function \( u \) is also of class \( C^3 \) (cf. A. Wintner, p. 687).</p>
@@ -491,7 +503,7 @@ When \(M\) has focal points wrt \(\mathcal{F}_{p_0}\), the integral on the whole
 <header>Theorem (Gagliardo--Nirenberg--Sobolev inequality)</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:324:1" title="Edit theorem at source line 324" aria-label="Edit theorem in VS Code">Edit</a>
 <section>
 <p>Assume \(1 \leq p &lt; n\). There exists a constant \(C\), depending only on \(p\) and \(n\), such that</p>
-<p>\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:326:1">\begin{equation}
 \|u\|_{L^{p^*}(\mathbb{R}^n)} \leq C\|\nabla u\|_{L^p(\mathbb{R}^n)},
 \end{equation}</p>
 <p>for all \(u \in C_c^1(\mathbb{R}^n)\).</p>
@@ -609,7 +621,7 @@ When \(M\) has focal points wrt \(\mathcal{F}_{p_0}\), the integral on the whole
 <p>The factor \(1/k!\) in the definition of \(\operatorname{Alt}\) is easy to explain. The sum contains exactly \(k!\) terms, so \(\operatorname{Alt}\) is an average over all permutations. This normalization also ensures that \(\operatorname{Alt}\) leaves alternating tensors unchanged.</p>
 <p>The coefficient in the wedge product is less obvious. At first glance it looks like an ordinary normalizing constant chosen to make formulas tidy. On closer inspection, however, it is exactly the binomial coefficient \(\binom{k+l}{k}\). This observation explains the phenomenon above.</p>
 <p>Combining the two formulas, we obtain</p>
-<p>\begin{equation}\label{eqm1}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/Inbox.wiki:428:1">\begin{equation}\label{eqm1}
   \omega \wedge \eta=\frac{1}{k !\, l !}  \sum_{\sigma \in S_{k+l}}(\operatorname{sgn} \sigma)\left({ }^{\sigma} (\omega\otimes\eta)\right).
 \end{equation}</p>
 <p>Evaluate the right-hand side of \eqref{eqm1} on \(k+l\) vectors. Each permutation \(\sigma\) splits these vectors into two groups. The first \(k\) vectors are fed into \(\omega\), and the remaining \(l\) vectors are fed into \(\eta\). This gives the following counting.</p>
@@ -633,5 +645,24 @@ When \(M\) has focal points wrt \(\mathcal{F}_{p_0}\), the integral on the whole
     </main>
   </div>
   <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
 </body>
 </html>
