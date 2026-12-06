@@ -63,7 +63,7 @@ $$\begin{aligned}
 &=\frac4{q^2}|du|^2.
 \end{aligned}$$
 We therefore obtain the Poincaré ball model
-\begin{equation}
+\begin{equation}\label{metric:Pball}
     \displaystyle g_{\mathbb B}=\frac{4|du|^2}{(1-|u|^2)^2},\qquad \mathbb B^m=\{u\in\mathbb R^m:|u|<1\}.
 \end{equation}
 Here $|du|^2=\sum_i(du^i)^2$. The conformal factor explains both why angles agree with Euclidean angles and why Euclidean lengths are not hyperbolic lengths. At the origin, for example, $g_{\mathbb B}=4\delta$: a vector of Euclidean length $1$ has hyperbolic length $2$.
@@ -144,7 +144,7 @@ $$|dx|^2+dy^2=\frac4{Q^2}|du|^2,\qquad y=\frac{1-|u|^2}{Q}.$$
 Consequently
 $$\frac{|dx|^2+dy^2}{y^2}=\frac{4|du|^2}{(1-|u|^2)^2}.$$
 The upper half-space metric is therefore
-\begin{equation}
+\begin{equation}\label{metric:halfspace}
     g_{\mathbb U}=\frac{|dx|^2+dy^2}{y^2}.
 \end{equation}
 The transition map is an isometry, not merely a change that preserves angles. The boundary $y=0$ and the sphere $|u|=1$ are ideal boundaries, not points of the Riemannian manifold.
@@ -163,7 +163,7 @@ The transition map is an isometry, not merely a change that preserves angles. Th
 
 \section{The connection and curvature}
 
-For a conformal metric $g=e^{2w}\delta$ on a Euclidean domain, the Koszul formula gives
+For a conformal metric $g=e^{2w}\delta$ on a Euclidean domain, the Koszul formula gives (cf. \cite[Proposition 7.29]{Lee2018Rie})
 $$\nabla_XY=D_XY+X(w)Y+Y(w)X-\langle X,Y\rangle_\delta\,\operatorname{grad}_\delta w.$$
 In the half-space $w=-\log y$. With $\partial_a=\partial/\partial x^a$ for $1\leq a\leq m-1$ and $\partial_y=\partial/\partial y$, this gives
 $$\nabla_{\partial_a}\partial_b=\frac{\delta_{ab}}{y}\partial_y,\qquad
@@ -185,16 +185,33 @@ Since $R$ is tensorial, this proves that every two-plane has sectional curvature
 
 \section{Distance and polar coordinates}
 
-In the ball write $u=\rho\theta$, with $0<\rho<1$ and $\theta\in\mathbb S^{m-1}$. The Euclidean polar metric gives
+In the ball write $u=\rho\theta$, with $0<\rho<1$ and $\theta\in\mathbb S^{m-1}$. The Euclidean polar metric gives (cf. \eqref{metric:Pball})
 $$g_{\mathbb B}=\frac{4}{(1-\rho^2)^2}(d\rho^2+\rho^2g_{\mathbb S^{m-1}}).$$
 Define
 $$r=\int_0^\rho\frac{2\,ds}{1-s^2}=2\operatorname{artanh}\rho=\log\frac{1+\rho}{1-\rho}.$$
-This is the distance from $0$: any piecewise smooth curve from $0$ to radius $\rho$ has length at least the integral above, while the radial segment attains it. Equivalently, its length is bounded below by the total variation of the integral of $2\,d\rho/(1-\rho^2)$. Therefore $\rho=\tanh(r/2)$ and
-$$\frac{2\rho}{1-\rho^2}=\sinh r,\qquad
-\boxed{\displaystyle g=dr^2+\sinh^2r\,g_{\mathbb S^{m-1}}.}$$
+The following exercise verifies that $r$ is the distance from the origin.
+
+\begin{exercise}[Distance from the origin]
+Let $u\in\mathbb B^m$, and let $\gamma$ be a piecewise smooth curve joining $0$ to $u$. Prove that its length satisfies
+$$L_{g_{\mathbb B}}(\gamma)\geq\int_0^{|u|}\frac{2\,ds}{1-s^2}.$$
+Show that a radial segment attains equality, and conclude that $d_{g_{\mathbb B}}(0,u)=2\operatorname{artanh}|u|$.
+\end{exercise}
+
+\begin{proof}[Brief solution]
+Put $s(t)=|\gamma(t)|$. The function $s$ is absolutely continuous, with $|s'|\leq|\gamma'|$ almost everywhere, including when the curve passes through the origin. Setting $A(s)=\int_0^s 2(1-\tau^2)^{-1}\,d\tau$, we have
+$$L_{g_{\mathbb B}}(\gamma)=\int\frac{2|\gamma'|}{1-s^2}\,dt
+\geq\int\frac{2|s'|}{1-s^2}\,dt
+\geq A(|u|)-A(0).$$
+If $u\ne0$, the segment $\gamma_0(s)=s\,u/|u|$, $0\leq s\leq|u|$, has length exactly $A(|u|)$. For $u=0$ the conclusion is immediate. Taking the infimum over all connecting curves proves the formula.
+\end{proof}
+
+Therefore $\rho=\tanh(r/2)$ and
+\begin{equation}
+\frac{2\rho}{1-\rho^2}=\sinh r,\qquad g=dr^2+\sinh^2r\,g_{\mathbb S^{m-1}}.
+\end{equation}
 This also shows that radial segments are unit-speed minimizing geodesics in the coordinate $r$. The angular and radial directions are orthogonal, as predicted by the Gauss lemma. In particular $\exp_0(r\theta)=\tanh(r/2)\theta$ when $\theta$ is unit for the hyperbolic metric at $0$ and its Euclidean direction is identified with a unit vector in $\mathbb R^m$.
 
-The same formula applies about any point. Indeed, half-space translations $(x,y)\mapsto(x+a,y)$ and dilations $(x,y)\mapsto(\lambda x,\lambda y)$ preserve $g_{\mathbb U}$ and act transitively. The infinite radial distance to $|u|=1$ also implies completeness: a finite-length curve cannot escape the ball, and compact subsets have metrics uniformly equivalent to the Euclidean metric. Since polar coordinates extend uniquely along every ray to all $r>0$, there is no cut locus for the center, and by transitivity none for any point.
+The same formula applies about any point. Indeed, half-space translations $(x,y)\mapsto(x+a,y)$ and dilations $(x,y)\mapsto(\lambda x,\lambda y)$ preserve $g_{\mathbb U}$ and act transitively (cf. \eqref{metric:halfspace}). The infinite radial distance to $|u|=1$ also implies completeness: a finite-length curve cannot escape the ball, and compact subsets have metrics uniformly equivalent to the Euclidean metric. Since polar coordinates extend uniquely along every ray to all $r>0$, there is no cut locus for the center, and by transitivity none for any point.
 
 \subsection{Distance formulas in the two models}
 
@@ -203,7 +220,35 @@ $$\cosh d_{\mathbb B}(u,v)=1+\frac{2|u-v|^2}{(1-|u|^2)(1-|v|^2)},$$
 $$\cosh d_{\mathbb U}((x,y),(x',y'))=1+\frac{|x-x'|^2+(y-y')^2}{2yy'}.$$
 For the ball formula, the hyperboloid parametrization above gives the right side as minus the Lorentzian inner product of the two lifted points. A Lorentz isometry sends the first lift to $(0,1)$; the polar distance formula at the origin then identifies this quantity with $\cosh d$. The half-space formula follows by substituting the inverse transition map. In particular, with base point $(0,1)$,
 $$\cosh r=\frac{|x|^2+y^2+1}{2y}.$$
-Vertical lines in the half-space and Euclidean semicircles orthogonal to $y=0$ are geodesics; in the ball they correspond to diameters or arcs of circles orthogonal to the boundary. These descriptions concern the underlying curves, not Euclidean arclength parametrizations.
+\subsection{Geodesics in the Poincaré models}
+
+The complete, unparameterized geodesics in the upper half-space are vertical Euclidean half-lines and Euclidean semicircles whose centers lie on the boundary $y=0$; each semicircle lies in a vertical two-plane. In the ball model they are diameters and Euclidean circular arcs meeting the boundary sphere orthogonally. The endpoints on the boundary are ideal points, not points of hyperbolic space. For these descriptions see \cite[Geodesics of the Model Spaces, pp. 139--141]{Lee2018Rie} and, for the half-space, \cite[Chapter 8, Proposition 3.1]{DoCarmo1992Rie}.
+
+\begin{tikzpicture}[scale=1.2]
+\draw[thick] (0,0) circle (1.4);
+\draw[red!75!black,very thick] (-1.4,0)--(1.4,0);
+\begin{scope}
+\clip (0,0) circle (1.4);
+\draw[blue!70!black,very thick] (2.31,0) circle ({sqrt(2.31*2.31-1.4*1.4)});
+\end{scope}
+\node at (0,-1.8) {Poincar\'e disk};
+\begin{scope}[xshift=5cm]
+\draw[thick] (-1.6,0)--(1.7,0) node[right] {$y=0$};
+\draw[red!75!black,very thick] (-1,0)--(-1,2.1);
+\draw[blue!70!black,very thick] (1.4,0) arc (0:180:0.9);
+\node at (0,-0.4) {Upper half-plane};
+\end{scope}
+\end{tikzpicture}
+
+These two-dimensional diagrams represent the corresponding intersections with suitable totally geodesic two-planes in higher dimensions. The colors distinguish the two types of geodesic in each model; they do not indicate a chosen correspondence between the two panels.
+
+For a direct verification in the half-space, the geodesic equations for a curve $\gamma(t)=(x(t),y(t))$ follow from the connection coefficients above:
+$$x''-\frac{2y'}{y}x'=0,\qquad y''+\frac{|x'|^2-(y')^2}{y}=0.$$
+The vertical curve $(x_0,e^t)$ is a unit-speed solution. For $a\in\mathbb R^{m-1}$, a Euclidean unit vector $e\in\mathbb R^{m-1}$ and $R>0$, another unit-speed solution is
+$$x(t)=a+R\tanh t\,e,\qquad y(t)=R\operatorname{sech}t.$$
+Its image is the upper semicircle $|x-a|^2+y^2=R^2$ in the plane spanned by $e$ and the vertical direction. Every nonzero initial tangent is tangent to exactly one such vertical line or semicircle, so uniqueness for the geodesic initial-value problem proves the classification. These formulas are parameterized by hyperbolic arclength, not Euclidean arclength.
+
+The ball classification follows through the isometry between the models: the underlying inversion and reflection map circles or lines to circles or lines and preserve angles, carrying the boundary hyperplane to the boundary sphere. A line through the ball center is a diameter. In a two-dimensional section, if a Euclidean circle with center $c$ and radius $R$ meets the unit circle orthogonally, then $|c|^2=1+R^2$.
 
 \section{The Hessian of the distance function}
 
@@ -237,7 +282,5 @@ In particular,
 $$\nabla^2\left(\frac{r^2}{2}\right)=dr\otimes dr+r\coth r\,(g-dr\otimes dr),\qquad \nabla^2(\cosh r)=\cosh r\,g.$$
 The squared distance is smooth at $p$, and its Hessian there is $g_p$; note that $r\coth r\to1$ as $r\downarrow0$. The model coefficient $\coth r=s_{-1}'(r)/s_{-1}(r)$ arises from $s_{-1}(r)=\sinh r$ and the Jacobi equation $s''-s=0$. Compare [[SphereHessian]] and [[Comparison]].
 
-\section{References}
-\begin{references}
-\bibitem[Lee]{LeeModels} J. M. Lee, Riemannian Manifolds: An Introduction to Curvature, Springer, Chapter 3, model spaces of constant curvature.
-\end{references}
+
+\bibliography{references}

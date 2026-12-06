@@ -176,7 +176,7 @@ article .theorem >
 &amp;=\frac4{q^2}|du|^2.
 \end{aligned}\]</p>
 <p>We therefore obtain the Poincaré ball model</p>
-<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:66:1">\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:66:1">\begin{equation}\label{metric:Pball}
     \displaystyle g_{\mathbb B}=\frac{4|du|^2}{(1-|u|^2)^2},\qquad \mathbb B^m=\{u\in\mathbb R^m:|u|&lt;1\}.
 \end{equation}</p>
 <p>Here \(|du|^2=\sum_i(du^i)^2\). The conformal factor explains both why angles agree with Euclidean angles and why Euclidean lengths are not hyperbolic lengths. At the origin, for example, \(g_{\mathbb B}=4\delta\): a vector of Euclidean length \(1\) has hyperbolic length \(2\).</p>
@@ -241,13 +241,13 @@ dF_v(h)
 <p>Consequently</p>
 <p>\[\frac{|dx|^2+dy^2}{y^2}=\frac{4|du|^2}{(1-|u|^2)^2}.\]</p>
 <p>The upper half-space metric is therefore</p>
-<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:147:1">\begin{equation}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:147:1">\begin{equation}\label{metric:halfspace}
     g_{\mathbb U}=\frac{|dx|^2+dy^2}{y^2}.
 \end{equation}</p>
 <p>The transition map is an isometry, not merely a change that preserves angles. The boundary \(y=0\) and the sphere \(|u|=1\) are ideal boundaries, not points of the Riemannian manifold.</p>
 <div class="wiki-tikz"><img src="/assets/tikz/7f273ac98b810d075b35ff93e9c293dfbbae12afc1e11f7151d07500290bbb3e.svg" alt="TikZ diagram"></div>
 <div class="wiki-heading-with-edit"><h1>The connection and curvature</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:164:1" title="Edit section at source line 164" aria-label="Edit section in VS Code">Edit</a></div>
-<p>For a conformal metric \(g=e^{2w}\delta\) on a Euclidean domain, the Koszul formula gives</p>
+<p>For a conformal metric \(g=e^{2w}\delta\) on a Euclidean domain, the Koszul formula gives (cf. [<a href="#ref-Lee2018Rie">Lee18</a>, Proposition 7.29])</p>
 <p>\[\nabla_XY=D_XY+X(w)Y+Y(w)X-\langle X,Y\rangle_\delta\,\operatorname{grad}_\delta w.\]</p>
 <p>In the half-space \(w=-\log y\). With \(\partial_a=\partial/\partial x^a\) for \(1\leq a\leq m-1\) and \(\partial_y=\partial/\partial y\), this gives</p>
 <p>\[\nabla_{\partial_a}\partial_b=\frac{\delta_{ab}}{y}\partial_y,\qquad
@@ -265,28 +265,57 @@ dF_v(h)
 <p>\[R(E_i,E_j)E_k=-\bigl(\delta_{jk}E_i-\delta_{ik}E_j\bigr).\]</p>
 <p>Since \(R\) is tensorial, this proves that every two-plane has sectional curvature \(-1\), including planes not spanned by members of the frame. Thus \(\operatorname{Ric}=-(m-1)g\) and \(\operatorname{Scal}=-m(m-1)\).</p>
 <div class="wiki-heading-with-edit"><h1>Distance and polar coordinates</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:186:1" title="Edit section at source line 186" aria-label="Edit section in VS Code">Edit</a></div>
-<p>In the ball write \(u=\rho\theta\), with \(0&lt;\rho&lt;1\) and \(\theta\in\mathbb S^{m-1}\). The Euclidean polar metric gives</p>
+<p>In the ball write \(u=\rho\theta\), with \(0&lt;\rho&lt;1\) and \(\theta\in\mathbb S^{m-1}\). The Euclidean polar metric gives (cf. \eqref{metric:Pball})</p>
 <p>\[g_{\mathbb B}=\frac{4}{(1-\rho^2)^2}(d\rho^2+\rho^2g_{\mathbb S^{m-1}}).\]</p>
 <p>Define</p>
 <p>\[r=\int_0^\rho\frac{2\,ds}{1-s^2}=2\operatorname{artanh}\rho=\log\frac{1+\rho}{1-\rho}.\]</p>
-<p>This is the distance from \(0\): any piecewise smooth curve from \(0\) to radius \(\rho\) has length at least the integral above, while the radial segment attains it. Equivalently, its length is bounded below by the total variation of the integral of \(2\,d\rho/(1-\rho^2)\). Therefore \(\rho=\tanh(r/2)\) and</p>
-<p>\[\frac{2\rho}{1-\rho^2}=\sinh r,\qquad
-\boxed{\displaystyle g=dr^2+\sinh^2r\,g_{\mathbb S^{m-1}}.}\]</p>
+<p>The following exercise verifies that \(r\) is the distance from the origin.</p>
+<div class="theorem exercise">
+<header>Exercise (Distance from the origin)</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:194:1" title="Edit exercise at source line 194" aria-label="Edit exercise in VS Code">Edit</a>
+<section>
+<p>Let \(u\in\mathbb B^m\), and let \(\gamma\) be a piecewise smooth curve joining \(0\) to \(u\). Prove that its length satisfies</p>
+<p>\[L_{g_{\mathbb B}}(\gamma)\geq\int_0^{|u|}\frac{2\,ds}{1-s^2}.\]</p>
+<p>Show that a radial segment attains equality, and conclude that \(d_{g_{\mathbb B}}(0,u)=2\operatorname{artanh}|u|\).</p>
+</section>
+</div>
+<div class="theorem proof">
+<header>Proof (Brief solution)</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:200:1" title="Edit proof at source line 200" aria-label="Edit proof in VS Code">Edit</a>
+<section>
+<p>Put \(s(t)=|\gamma(t)|\). The function \(s\) is absolutely continuous, with \(|s'|\leq|\gamma'|\) almost everywhere, including when the curve passes through the origin. Setting \(A(s)=\int_0^s 2(1-\tau^2)^{-1}\,d\tau\), we have</p>
+<p>\[L_{g_{\mathbb B}}(\gamma)=\int\frac{2|\gamma'|}{1-s^2}\,dt
+\geq\int\frac{2|s'|}{1-s^2}\,dt
+\geq A(|u|)-A(0).\]</p>
+<p>If \(u\ne0\), the segment \(\gamma_0(s)=s\,u/|u|\), \(0\leq s\leq|u|\), has length exactly \(A(|u|)\). For \(u=0\) the conclusion is immediate. Taking the infimum over all connecting curves proves the formula.</p>
+</section>
+</div>
+<p>Therefore \(\rho=\tanh(r/2)\) and</p>
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:209:1">\begin{equation}
+\frac{2\rho}{1-\rho^2}=\sinh r,\qquad g=dr^2+\sinh^2r\,g_{\mathbb S^{m-1}}.
+\end{equation}</p>
 <p>This also shows that radial segments are unit-speed minimizing geodesics in the coordinate \(r\). The angular and radial directions are orthogonal, as predicted by the Gauss lemma. In particular \(\exp_0(r\theta)=\tanh(r/2)\theta\) when \(\theta\) is unit for the hyperbolic metric at \(0\) and its Euclidean direction is identified with a unit vector in \(\mathbb R^m\).</p>
-<p>The same formula applies about any point. Indeed, half-space translations \((x,y)\mapsto(x+a,y)\) and dilations \((x,y)\mapsto(\lambda x,\lambda y)\) preserve \(g_{\mathbb U}\) and act transitively. The infinite radial distance to \(|u|=1\) also implies completeness: a finite-length curve cannot escape the ball, and compact subsets have metrics uniformly equivalent to the Euclidean metric. Since polar coordinates extend uniquely along every ray to all \(r&gt;0\), there is no cut locus for the center, and by transitivity none for any point.</p>
-<div class="wiki-heading-with-edit"><h2>Distance formulas in the two models</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:199:1" title="Edit section at source line 199" aria-label="Edit section in VS Code">Edit</a></div>
+<p>The same formula applies about any point. Indeed, half-space translations \((x,y)\mapsto(x+a,y)\) and dilations \((x,y)\mapsto(\lambda x,\lambda y)\) preserve \(g_{\mathbb U}\) and act transitively (cf. \eqref{metric:halfspace}). The infinite radial distance to \(|u|=1\) also implies completeness: a finite-length curve cannot escape the ball, and compact subsets have metrics uniformly equivalent to the Euclidean metric. Since polar coordinates extend uniquely along every ray to all \(r&gt;0\), there is no cut locus for the center, and by transitivity none for any point.</p>
+<div class="wiki-heading-with-edit"><h2>Distance formulas in the two models</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:216:1" title="Edit section at source line 216" aria-label="Edit section in VS Code">Edit</a></div>
 <p>For \(u,v\in\mathbb B^m\) and \((x,y),(x',y')\in\mathbb U^m\),</p>
 <p>\[\cosh d_{\mathbb B}(u,v)=1+\frac{2|u-v|^2}{(1-|u|^2)(1-|v|^2)},\]</p>
 <p>\[\cosh d_{\mathbb U}((x,y),(x',y'))=1+\frac{|x-x'|^2+(y-y')^2}{2yy'}.\]</p>
 <p>For the ball formula, the hyperboloid parametrization above gives the right side as minus the Lorentzian inner product of the two lifted points. A Lorentz isometry sends the first lift to \((0,1)\); the polar distance formula at the origin then identifies this quantity with \(\cosh d\). The half-space formula follows by substituting the inverse transition map. In particular, with base point \((0,1)\),</p>
 <p>\[\cosh r=\frac{|x|^2+y^2+1}{2y}.\]</p>
-<p>Vertical lines in the half-space and Euclidean semicircles orthogonal to \(y=0\) are geodesics; in the ball they correspond to diameters or arcs of circles orthogonal to the boundary. These descriptions concern the underlying curves, not Euclidean arclength parametrizations.</p>
-<div class="wiki-heading-with-edit"><h1>The Hessian of the distance function</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:208:1" title="Edit section at source line 208" aria-label="Edit section in VS Code">Edit</a></div>
+<div class="wiki-heading-with-edit"><h2>Geodesics in the Poincaré models</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:223:1" title="Edit section at source line 223" aria-label="Edit section in VS Code">Edit</a></div>
+<p>The complete, unparameterized geodesics in the upper half-space are vertical Euclidean half-lines and Euclidean semicircles whose centers lie on the boundary \(y=0\); each semicircle lies in a vertical two-plane. In the ball model they are diameters and Euclidean circular arcs meeting the boundary sphere orthogonally. The endpoints on the boundary are ideal points, not points of hyperbolic space. For these descriptions see [<a href="#ref-Lee2018Rie">Lee18</a>, Geodesics of the Model Spaces, pp. 139--141] and, for the half-space, [<a href="#ref-DoCarmo1992Rie">dC92</a>, Chapter 8, Proposition 3.1].</p>
+<div class="wiki-tikz"><img src="/assets/tikz/f0025e85aa883dd3359c77203cefaec12556708784ca5fbd7ff29913c70ae5ea.svg" alt="TikZ diagram"></div>
+<p>These two-dimensional diagrams represent the corresponding intersections with suitable totally geodesic two-planes in higher dimensions. The colors distinguish the two types of geodesic in each model; they do not indicate a chosen correspondence between the two panels.</p>
+<p>For a direct verification in the half-space, the geodesic equations for a curve \(\gamma(t)=(x(t),y(t))\) follow from the connection coefficients above:</p>
+<p>\[x''-\frac{2y'}{y}x'=0,\qquad y''+\frac{|x'|^2-(y')^2}{y}=0.\]</p>
+<p>The vertical curve \((x_0,e^t)\) is a unit-speed solution. For \(a\in\mathbb R^{m-1}\), a Euclidean unit vector \(e\in\mathbb R^{m-1}\) and \(R&gt;0\), another unit-speed solution is</p>
+<p>\[x(t)=a+R\tanh t\,e,\qquad y(t)=R\operatorname{sech}t.\]</p>
+<p>Its image is the upper semicircle \(|x-a|^2+y^2=R^2\) in the plane spanned by \(e\) and the vertical direction. Every nonzero initial tangent is tangent to exactly one such vertical line or semicircle, so uniqueness for the geodesic initial-value problem proves the classification. These formulas are parameterized by hyperbolic arclength, not Euclidean arclength.</p>
+<p>The ball classification follows through the isometry between the models: the underlying inversion and reflection map circles or lines to circles or lines and preserve angles, carrying the boundary hyperplane to the boundary sphere. A line through the ball center is a diameter. In a two-dimensional section, if a Euclidean circle with center \(c\) and radius \(R\) meets the unit circle orthogonally, then \(|c|^2=1+R^2\).</p>
+<div class="wiki-heading-with-edit"><h1>The Hessian of the distance function</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:253:1" title="Edit section at source line 253" aria-label="Edit section in VS Code">Edit</a></div>
 <p>Fix \(p\in\mathbb H^m\) and let \(r=d(p,\cdot)\). On \(\mathbb H^m\setminus\{p\}\), \(\nabla r=\partial_r\). Let \(X,Y\) be angular coordinate fields. The Koszul formula gives</p>
 <p>\[2\langle\nabla_X\partial_r,Y\rangle=\partial_r\langle X,Y\rangle
 =2\coth r\,\langle X,Y\rangle.\]</p>
 <p>Since \(\nabla_X\partial_r\) has no radial component and \(\nabla_{\partial_r}\partial_r=0\), we obtain</p>
-<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:214:1">\begin{equation}\label{hypHessian}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:259:1">\begin{equation}\label{hypHessian}
 \boxed{\displaystyle \nabla^2r=\coth r\,(g-dr\otimes dr),\qquad \Delta r=(m-1)\coth r.}
 \end{equation}</p>
 <p>There is no cut locus, so the formula holds at every point other than \(p\).</p>
@@ -297,7 +326,7 @@ dF_v(h)
 <p>Likewise the mixed entries vanish and \(\nabla^2u(\partial_y,\partial_y)=u/y^2\). Applying the chain rule to \(u=\cosh r\) gives</p>
 <p>\[\nabla^2u=\sinh r\,\nabla^2r+\cosh r\,dr\otimes dr,\]</p>
 <p>which yields \eqref{hypHessian}. This check also exhibits the analogy with \(\nabla^2(\cos r)=-\cos r\,g\) on the unit sphere.</p>
-<div class="wiki-heading-with-edit"><h1>Geodesic spheres and radial functions</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:227:1" title="Edit section at source line 227" aria-label="Edit section in VS Code">Edit</a></div>
+<div class="wiki-heading-with-edit"><h1>Geodesic spheres and radial functions</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:272:1" title="Edit section at source line 272" aria-label="Edit section in VS Code">Edit</a></div>
 <p>Let \(S_r(p)\) carry the outward unit normal \(\nu=\nabla r\). Following our sign convention,</p>
 <p>\[\mathrm{II}(X,Y)=\langle\nabla_XY,\nu\rangle=-\langle\nabla_X\nu,Y\rangle=-\coth r\,g(X,Y),\qquad X,Y\in TS_r(p).\]</p>
 <p>The covariant derivatives here are intrinsic to hyperbolic space. The principal curvatures with this convention are \(-\coth r\); reversing the normal or the convention reverses the signs.</p>
@@ -307,8 +336,7 @@ dF_v(h)
 <p>In particular,</p>
 <p>\[\nabla^2\left(\frac{r^2}{2}\right)=dr\otimes dr+r\coth r\,(g-dr\otimes dr),\qquad \nabla^2(\cosh r)=\cosh r\,g.\]</p>
 <p>The squared distance is smooth at \(p\), and its Hessian there is \(g_p\); note that \(r\coth r\to1\) as \(r\downarrow0\). The model coefficient \(\coth r=s_{-1}'(r)/s_{-1}(r)\) arises from \(s_{-1}(r)=\sinh r\) and the Jacobi equation \(s''-s=0\). Compare <a href="/notes/SphereHessian/">The Hessian of the Distance Function on a Sphere</a> and <a href="/notes/Comparison/">Comparison theorems</a>.</p>
-<div class="wiki-heading-with-edit"><h1>References</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:240:1" title="Edit section at source line 240" aria-label="Edit section in VS Code">Edit</a></div>
-<ol class="references"><li id="ref-LeeModels">[Lee] J. M. Lee, Riemannian Manifolds: An Introduction to Curvature, Springer, Chapter 3, model spaces of constant curvature.</li></ol>
+<ol class="references"><li id="ref-DoCarmo1992Rie">[dC92] Manfredo P. do Carmo. Riemannian Geometry. Birkhäuser, Boston, 1992.</li><li id="ref-Lee2018Rie">[Lee18] John M. Lee. Introduction to Riemannian manifolds. Volume 176 of Grad. Texts Math. Cham: Springer, 2nd edition edition, 2018. ISBN 978-3-319-91754-2; 978-3-319-91755-9. doi:10.1007/978-3-319-91755-9.</li></ol>
 </article>
       <footer>Source-controlled math notes · GitHub Pages</footer>
     </main>
