@@ -10,17 +10,94 @@ The upper sheet
 $$\mathcal H^m=\{(\xi,t):t^2-|\xi|^2=1,\ t>0\}$$
 has a positive definite induced metric: a tangent vector $(v,a)$ satisfies $\xi\cdot v=ta$, so $|v|^2-a^2\geq |v|^2/t^2>0$ unless it is zero. We use this model only to derive the ball coordinates and metric.
 
-Project from $(0,-1)$ to the plane $t=0$. The resulting coordinate and its inverse are
-$$u=\frac{\xi}{t+1},\qquad \xi=\frac{2u}{1-|u|^2},\qquad t=\frac{1+|u|^2}{1-|u|^2},\qquad |u|<1.$$
-Indeed, the hyperboloid equation gives $|u|^2=(t-1)/(t+1)<1$, and solving for $t$ gives the inverse. The projection sends $(0,1)$ to $u=0$.
+\subsection{Projection and its inverse}
 
-Let $q=1-|u|^2$. Differentiating, where $u\cdot du$ is the Euclidean one-form, gives
-$$d\xi=\frac{2}{q}\,du+\frac{4u}{q^2}(u\cdot du),\qquad dt=\frac{4}{q^2}(u\cdot du).$$
-Therefore the cross terms cancel in $|d\xi|^2-dt^2$, yielding the Poincaré ball metric
-$$\boxed{\displaystyle g_{\mathbb B}=\frac{4|du|^2}{(1-|u|^2)^2},\qquad \mathbb B^m=\{u\in\mathbb R^m:|u|<1\}.}$$
-Here $|du|^2=\sum_{i=1}^m(du^i)^2$. This is a conformal multiple of the Euclidean metric, so Euclidean and hyperbolic angles agree.
+Let $S=(0,-1)\in\mathbb R^{m,1}$ and let $X=(\xi,t)\in\mathcal H^m$. The line through $S$ and $X$ is
+$$\ell(\lambda)=S+\lambda(X-S)=(\lambda\xi,-1+\lambda(t+1)).$$
+Its intersection with the plane $t=0$ occurs at $\lambda=1/(t+1)$. Identifying that plane with $\mathbb R^m$, the intersection point is $(u,0)$, where
+\begin{equation}
+  u=\frac{\xi}{t+1}.
+\end{equation}
+We call this map $\pi:\mathcal H^m\to\mathbb B^m$. Since $t\geq1$, the intersection lies on the segment from $S$ to $X$. The following diagram represents the case $m=2$; the wireframe is the upper hyperboloid, the shaded disk is the unit disk in the plane $t=0$, and $S$, $(u,0)$ and $X$ lie on one line. The ambient drawing uses ordinary Euclidean perspective; the hyperbolic metric is induced instead by the Lorentzian inner product.
+
+\begin{tikzpicture}[x={(1cm,-0.28cm)},y={(0.65cm,0.30cm)},z={(0cm,1cm)},scale=1.15]
+\fill[blue!9] plot[domain=0:360,samples=80,variable=\a] ({cos(\a)},{sin(\a)},0) -- cycle;
+\draw[blue!65] plot[domain=0:360,samples=80,variable=\a] ({cos(\a)},{sin(\a)},0);
+\draw[->,gray] (-1.8,0,0)--(2.6,0,0) node[right] {$\xi^1$};
+\draw[->,gray] (0,-1.7,0)--(0,1.9,0) node[right] {$\xi^2$};
+\draw[->,gray] (0,0,-1.45)--(0,0,2.8) node[above] {$t$};
+\foreach \h in {1.2,1.5,1.85,2.2} {
+  \draw[teal!60] plot[domain=0:360,samples=75,variable=\a] ({sqrt(\h*\h-1)*cos(\a)},{sqrt(\h*\h-1)*sin(\a)},\h);
+}
+\foreach \a in {0,45,...,315} {
+  \draw[teal!70] plot[domain=1:2.2,samples=30,variable=\h] ({sqrt(\h*\h-1)*cos(\a)},{sqrt(\h*\h-1)*sin(\a)},\h);
+}
+\draw[red,thick] (0,0,-1)--(1.2,0,{sqrt(2.44)});
+\fill (0,0,-1) circle (1.5pt) node[below left] {$S=(0,-1)$};
+\fill (1.2,0,{sqrt(2.44)}) circle (1.5pt) node[right] {$X=(\xi,t)$};
+\fill ({1.2/(1+sqrt(2.44))},0,0) circle (1.5pt) node[below right] {$(u,0)$};
+\node[blue!70] at (-1.2,0.5,0) {$t=0$};
+\node[teal!70] at (-1.4,0,2.25) {$\mathcal H^2$};
+\end{tikzpicture}
+
+The hyperboloid equation shows why the image is the unit ball:
+$$|u|^2=\frac{|\xi|^2}{(t+1)^2}=\frac{t^2-1}{(t+1)^2}=\frac{t-1}{t+1}<1.$$
+Conversely, for $u\in\mathbb B^m$, solving this equation for $t$ and then using $\xi=(t+1)u$ gives
+\begin{equation}
+    t=\frac{1+|u|^2}{1-|u|^2},\qquad \xi=\frac{2u}{1-|u|^2}.
+\end{equation}
+These expressions satisfy $t^2-|\xi|^2=1$ and $t>0$, so they define the inverse $\pi^{-1}$ on the entire open ball. In particular, $\pi(0,1)=0$. As $t\to\infty$, the projection approaches $|u|=1$; the boundary itself is not part of the model.
+
+\subsection{Pulling back the Lorentzian metric}
+
+The Poincaré metric is the induced hyperboloid metric expressed in the coordinates $u$. More precisely, if $\iota:\mathcal H^m\hookrightarrow\mathbb R^{m,1}$ is inclusion and $F=\pi^{-1}$, then
+$$g_{\mathbb B}=F^*(\iota^*\langle\cdot,\cdot\rangle_L)=|d\xi|^2-dt^2.$$
+The last expression is evaluated using $\xi=\xi(u)$ and $t=t(u)$; it is not the Euclidean metric induced on the plane $t=0$.
+
+Put $q=1-|u|^2$ and $\alpha=u\cdot du=\sum_i u^i du^i$. Since $dq=-2\alpha$, differentiation of the inverse map gives
+$$d\xi=\frac{2}{q}\,du+\frac{4u}{q^2}\alpha,\qquad dt=\frac{4}{q^2}\alpha.$$
+Consequently,
+$$\begin{aligned}
+|d\xi|^2-dt^2
+&=\frac4{q^2}|du|^2+\frac{16}{q^4}(q+|u|^2-1)\alpha^2\\
+&=\frac4{q^2}|du|^2.
+\end{aligned}$$
+We therefore obtain the Poincaré ball model
+\begin{equation}
+    \displaystyle g_{\mathbb B}=\frac{4|du|^2}{(1-|u|^2)^2},\qquad \mathbb B^m=\{u\in\mathbb R^m:|u|<1\}.
+\end{equation}
+Here $|du|^2=\sum_i(du^i)^2$. The conformal factor explains both why angles agree with Euclidean angles and why Euclidean lengths are not hyperbolic lengths. At the origin, for example, $g_{\mathbb B}=4\delta$: a vector of Euclidean length $1$ has hyperbolic length $2$.
 
 \section{The upper half-space and the transition map}
+
+\subsection{Euclidean inversion and reflection}
+
+For a center $c\in\mathbb R^m$ and radius $R>0$, inversion in the sphere $|z-c|=R$ is the map
+$$I_{c,R}(z)=c+\frac{R^2(z-c)}{|z-c|^2},\qquad z\ne c.$$
+The points $z$ and $I_{c,R}(z)$ lie on the same ray from $c$ and satisfy
+$$|z-c|\,|I_{c,R}(z)-c|=R^2.$$
+In particular the sphere itself is fixed, while points inside and outside it are interchanged. The center has no finite image. Reflection in the hyperplane $z_m=0$ is
+$$J(z',z_m)=(z',-z_m),\qquad z'\in\mathbb R^{m-1}.$$
+It fixes the hyperplane pointwise and reverses the signed perpendicular coordinate. Both constructions are Euclidean; here they are used to define a coordinate change between two hyperbolic models.
+
+The diagrams below show a two-dimensional section. On the left $R=1.2$ in the drawing and $z$ lies inside the inversion circle; on the right the dashed segment is perpendicular to the reflecting line.
+
+\begin{tikzpicture}[scale=1]
+\draw[blue,thick] (0,0) circle (1.2);
+\draw[gray] (0,0)--(2.1,0);
+\fill (0,0) circle (1.5pt) node[below left] {$c$};
+\fill (0.8,0) circle (1.5pt) node[below] {$z$};
+\fill (1.8,0) circle (1.5pt) node[above right] {$I_{c,R}(z)$};
+\draw[dashed] (0,0)--(0,1.2) node[midway,left] {$R$};
+\node at (0,-1.55) {Inversion};
+\draw[thick] (3.0,0)--(6.0,0) node[right] {$z_m=0$};
+\draw[dashed] (4.4,-0.85)--(4.4,0.85);
+\fill (4.4,0.85) circle (1.5pt) node[above] {$z$};
+\fill (4.4,-0.85) circle (1.5pt) node[below] {$J(z)$};
+\node at (4.5,-1.55) {Reflection};
+\end{tikzpicture}
+
+\subsection{The transition map}
 
 Write $u=(u',u_m)$ with $u'\in\mathbb R^{m-1}$ and put
 $$Q=|u'|^2+(1-u_m)^2=|u-e_m|^2.$$
@@ -30,12 +107,46 @@ Since $|u|<1$, the image lies in $\mathbb U^m=\{(x,y)\in\mathbb R^{m-1}\times\ma
 $$u'=\frac{2x}{P},\qquad u_m=\frac{|x|^2+y^2-1}{P},\qquad P=|x|^2+(y+1)^2.$$
 For example, $u=0$ maps to $(0,1)$. Direct substitution verifies that the maps are inverse.
 
-To derive the metric, note that the differential of inversion $v\mapsto v/|v|^2$ is $|v|^{-2}(I-2\widehat v\otimes\widehat v)$, a scalar multiple of a Euclidean reflection. Thus the transition map satisfies
-$$|dx|^2+dy^2=\frac{4}{Q^2}|du|^2,\qquad y=\frac{1-|u|^2}{Q}.$$
+
+\begin{exercise}[Inversion and the transition map]
+Let $I$ be inversion in the Euclidean sphere with center $e_m$ and radius $\sqrt2$, and let $J(z',z_m)=(z',-z_m)$ be reflection in the hyperplane $z_m=0$.
+\begin{enumerate}
+\item Starting from the definition of spherical inversion, compute $I(u)$ in coordinates. Show that $\Phi=J\circ I$ has the coordinate expression above and maps the unit ball into the upper half-space.
+\item Show that $I$ and $J$ are involutions. Use this fact to compute $\Phi^{-1}$ and derive the inverse formula displayed above; verify that it maps the upper half-space into the unit ball.
+\item Examine the images of $0$, $-e_m$, and points approaching $e_m$. Explain how the unit sphere, apart from the inversion center, is sent to the boundary hyperplane and describe the role of the point at infinity.
+\end{enumerate}
+\end{exercise}
+
+\subsection{The differential of inversion and the half-space metric}
+
+To compute the metric under the transition map, first consider inversion about the Euclidean unit sphere,
+$$F(v)=\frac{v}{|v|^2},\qquad v\ne0.$$
+For a tangent vector $h\in\mathbb R^m$, differentiation along $v+th$ and the product rule give
+$$\begin{aligned}
+dF_v(h)
+&=\left.\frac{d}{dt}\right|_{t=0}\frac{v+th}{|v+th|^2}\\
+&=\frac{h}{|v|^2}-\frac{2\langle v,h\rangle_\delta}{|v|^4}v\\
+&=\frac{1}{|v|^2}\bigl(h-2\langle\widehat v,h\rangle_\delta\widehat v\bigr),
+\qquad \widehat v=\frac{v}{|v|}.
+\end{aligned}$$
+Equivalently,
+$$dF_v=\frac1{|v|^2}\bigl(\operatorname{Id}-2\widehat v\otimes\widehat v\bigr),$$
+where $(\widehat v\otimes\widehat v)h=\langle\widehat v,h\rangle_\delta\widehat v$ is the orthogonal projection onto the line spanned by $v$. Decompose $h=h^\parallel+h^\perp$ into components parallel and perpendicular to $v$. Then
+$$\bigl(\operatorname{Id}-2\widehat v\otimes\widehat v\bigr)h=-h^\parallel+h^\perp.$$
+Thus the expression in parentheses is reflection in the hyperplane $v^\perp$: it is a Euclidean linear isometry. Inversion itself is not generally a Euclidean isometry, because its differential also has the scale factor $|v|^{-2}$. It is conformal: $|dF_v(h)|=|v|^{-2}|h|$.
+
+For inversion $I_{e_m,\sqrt2}$, put $v=u-e_m$ and $Q=|v|^2$. Translation contributes no change to the differential, and the factor $2$ gives
+$$d(I_{e_m,\sqrt2})_u=\frac2Q\bigl(\operatorname{Id}-2\widehat v\otimes\widehat v\bigr).$$
+The subsequent reflection $J$ is a Euclidean isometry. Therefore, for every tangent vector $h$,
+$$|d(J\circ I_{e_m,\sqrt2})_u(h)|^2=\frac4{Q^2}|h|^2.$$
+As an equality of quadratic forms, this is
+$$|dx|^2+dy^2=\frac4{Q^2}|du|^2,\qquad y=\frac{1-|u|^2}{Q}.$$
 Consequently
 $$\frac{|dx|^2+dy^2}{y^2}=\frac{4|du|^2}{(1-|u|^2)^2}.$$
 The upper half-space metric is therefore
-$$\boxed{\displaystyle g_{\mathbb U}=\frac{|dx|^2+dy^2}{y^2}.}$$
+\begin{equation}
+    g_{\mathbb U}=\frac{|dx|^2+dy^2}{y^2}.
+\end{equation}
 The transition map is an isometry, not merely a change that preserves angles. The boundary $y=0$ and the sphere $|u|=1$ are ideal boundaries, not points of the Riemannian manifold.
 
 \begin{tikzpicture}[scale=1.0]

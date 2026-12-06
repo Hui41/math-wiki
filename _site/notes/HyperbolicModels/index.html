@@ -147,15 +147,51 @@ article .theorem >
 <p>The upper sheet</p>
 <p>\[\mathcal H^m=\{(\xi,t):t^2-|\xi|^2=1,\ t&gt;0\}\]</p>
 <p>has a positive definite induced metric: a tangent vector \((v,a)\) satisfies \(\xi\cdot v=ta\), so \(|v|^2-a^2\geq |v|^2/t^2&gt;0\) unless it is zero. We use this model only to derive the ball coordinates and metric.</p>
-<p>Project from \((0,-1)\) to the plane \(t=0\). The resulting coordinate and its inverse are</p>
-<p>\[u=\frac{\xi}{t+1},\qquad \xi=\frac{2u}{1-|u|^2},\qquad t=\frac{1+|u|^2}{1-|u|^2},\qquad |u|&lt;1.\]</p>
-<p>Indeed, the hyperboloid equation gives \(|u|^2=(t-1)/(t+1)&lt;1\), and solving for \(t\) gives the inverse. The projection sends \((0,1)\) to \(u=0\).</p>
-<p>Let \(q=1-|u|^2\). Differentiating, where \(u\cdot du\) is the Euclidean one-form, gives</p>
-<p>\[d\xi=\frac{2}{q}\,du+\frac{4u}{q^2}(u\cdot du),\qquad dt=\frac{4}{q^2}(u\cdot du).\]</p>
-<p>Therefore the cross terms cancel in \(|d\xi|^2-dt^2\), yielding the Poincaré ball metric</p>
-<p>\[\boxed{\displaystyle g_{\mathbb B}=\frac{4|du|^2}{(1-|u|^2)^2},\qquad \mathbb B^m=\{u\in\mathbb R^m:|u|&lt;1\}.}\]</p>
-<p>Here \(|du|^2=\sum_{i=1}^m(du^i)^2\). This is a conformal multiple of the Euclidean metric, so Euclidean and hyperbolic angles agree.</p>
-<div class="wiki-heading-with-edit"><h1>The upper half-space and the transition map</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:23:1" title="Edit section at source line 23" aria-label="Edit section in VS Code">Edit</a></div>
+<div class="wiki-heading-with-edit"><h2>Projection and its inverse</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:13:1" title="Edit section at source line 13" aria-label="Edit section in VS Code">Edit</a></div>
+<p>Let \(S=(0,-1)\in\mathbb R^{m,1}\) and let \(X=(\xi,t)\in\mathcal H^m\). The line through \(S\) and \(X\) is</p>
+<p>\[\ell(\lambda)=S+\lambda(X-S)=(\lambda\xi,-1+\lambda(t+1)).\]</p>
+<p>Its intersection with the plane \(t=0\) occurs at \(\lambda=1/(t+1)\). Identifying that plane with \(\mathbb R^m\), the intersection point is \((u,0)\), where</p>
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:18:1">\begin{equation}
+  u=\frac{\xi}{t+1}.
+\end{equation}</p>
+<p>We call this map \(\pi:\mathcal H^m\to\mathbb B^m\). Since \(t\geq1\), the intersection lies on the segment from \(S\) to \(X\). The following diagram represents the case \(m=2\); the wireframe is the upper hyperboloid, the shaded disk is the unit disk in the plane \(t=0\), and \(S\), \((u,0)\) and \(X\) lie on one line. The ambient drawing uses ordinary Euclidean perspective; the hyperbolic metric is induced instead by the Lorentzian inner product.</p>
+<div class="wiki-tikz"><img src="/assets/tikz/8b764dcc13559295eeb2b905ac8e84aaffe75b5f4ec8d15ef9f24cbf63940a28.svg" alt="TikZ diagram"></div>
+<p>The hyperboloid equation shows why the image is the unit ball:</p>
+<p>\[|u|^2=\frac{|\xi|^2}{(t+1)^2}=\frac{t^2-1}{(t+1)^2}=\frac{t-1}{t+1}&lt;1.\]</p>
+<p>Conversely, for \(u\in\mathbb B^m\), solving this equation for \(t\) and then using \(\xi=(t+1)u\) gives</p>
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:46:1">\begin{equation}
+    t=\frac{1+|u|^2}{1-|u|^2},\qquad \xi=\frac{2u}{1-|u|^2}.
+\end{equation}</p>
+<p>These expressions satisfy \(t^2-|\xi|^2=1\) and \(t&gt;0\), so they define the inverse \(\pi^{-1}\) on the entire open ball. In particular, \(\pi(0,1)=0\). As \(t\to\infty\), the projection approaches \(|u|=1\); the boundary itself is not part of the model.</p>
+<div class="wiki-heading-with-edit"><h2>Pulling back the Lorentzian metric</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:51:1" title="Edit section at source line 51" aria-label="Edit section in VS Code">Edit</a></div>
+<p>The Poincaré metric is the induced hyperboloid metric expressed in the coordinates \(u\). More precisely, if \(\iota:\mathcal H^m\hookrightarrow\mathbb R^{m,1}\) is inclusion and \(F=\pi^{-1}\), then</p>
+<p>\[g_{\mathbb B}=F^*(\iota^*\langle\cdot,\cdot\rangle_L)=|d\xi|^2-dt^2.\]</p>
+<p>The last expression is evaluated using \(\xi=\xi(u)\) and \(t=t(u)\); it is not the Euclidean metric induced on the plane \(t=0\).</p>
+<p>Put \(q=1-|u|^2\) and \(\alpha=u\cdot du=\sum_i u^i du^i\). Since \(dq=-2\alpha\), differentiation of the inverse map gives</p>
+<p>\[d\xi=\frac{2}{q}\,du+\frac{4u}{q^2}\alpha,\qquad dt=\frac{4}{q^2}\alpha.\]</p>
+<p>Consequently,</p>
+<p>\[\begin{aligned}
+|d\xi|^2-dt^2
+&amp;=\frac4{q^2}|du|^2+\frac{16}{q^4}(q+|u|^2-1)\alpha^2\\
+&amp;=\frac4{q^2}|du|^2.
+\end{aligned}\]</p>
+<p>We therefore obtain the Poincaré ball model</p>
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:66:1">\begin{equation}
+    \displaystyle g_{\mathbb B}=\frac{4|du|^2}{(1-|u|^2)^2},\qquad \mathbb B^m=\{u\in\mathbb R^m:|u|&lt;1\}.
+\end{equation}</p>
+<p>Here \(|du|^2=\sum_i(du^i)^2\). The conformal factor explains both why angles agree with Euclidean angles and why Euclidean lengths are not hyperbolic lengths. At the origin, for example, \(g_{\mathbb B}=4\delta\): a vector of Euclidean length \(1\) has hyperbolic length \(2\).</p>
+<div class="wiki-heading-with-edit"><h1>The upper half-space and the transition map</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:71:1" title="Edit section at source line 71" aria-label="Edit section in VS Code">Edit</a></div>
+<div class="wiki-heading-with-edit"><h2>Euclidean inversion and reflection</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:73:1" title="Edit section at source line 73" aria-label="Edit section in VS Code">Edit</a></div>
+<p>For a center \(c\in\mathbb R^m\) and radius \(R&gt;0\), inversion in the sphere \(|z-c|=R\) is the map</p>
+<p>\[I_{c,R}(z)=c+\frac{R^2(z-c)}{|z-c|^2},\qquad z\ne c.\]</p>
+<p>The points \(z\) and \(I_{c,R}(z)\) lie on the same ray from \(c\) and satisfy</p>
+<p>\[|z-c|\,|I_{c,R}(z)-c|=R^2.\]</p>
+<p>In particular the sphere itself is fixed, while points inside and outside it are interchanged. The center has no finite image. Reflection in the hyperplane \(z_m=0\) is</p>
+<p>\[J(z',z_m)=(z',-z_m),\qquad z'\in\mathbb R^{m-1}.\]</p>
+<p>It fixes the hyperplane pointwise and reverses the signed perpendicular coordinate. Both constructions are Euclidean; here they are used to define a coordinate change between two hyperbolic models.</p>
+<p>The diagrams below show a two-dimensional section. On the left \(R=1.2\) in the drawing and \(z\) lies inside the inversion circle; on the right the dashed segment is perpendicular to the reflecting line.</p>
+<div class="wiki-tikz"><img src="/assets/tikz/b1654150e74ebc002a7717473d6f0b12cf17db568be6a279f46738255a0ef274.svg" alt="TikZ diagram"></div>
+<div class="wiki-heading-with-edit"><h2>The transition map</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:100:1" title="Edit section at source line 100" aria-label="Edit section in VS Code">Edit</a></div>
 <p>Write \(u=(u',u_m)\) with \(u'\in\mathbb R^{m-1}\) and put</p>
 <p>\[Q=|u'|^2+(1-u_m)^2=|u-e_m|^2.\]</p>
 <p>Inversion in the sphere centered at \(e_m\) with squared radius \(2\), followed by reflection in the last coordinate, defines</p>
@@ -163,15 +199,54 @@ article .theorem >
 <p>Since \(|u|&lt;1\), the image lies in \(\mathbb U^m=\{(x,y)\in\mathbb R^{m-1}\times\mathbb R:y&gt;0\}\). Its inverse is</p>
 <p>\[u'=\frac{2x}{P},\qquad u_m=\frac{|x|^2+y^2-1}{P},\qquad P=|x|^2+(y+1)^2.\]</p>
 <p>For example, \(u=0\) maps to \((0,1)\). Direct substitution verifies that the maps are inverse.</p>
-<p>To derive the metric, note that the differential of inversion \(v\mapsto v/|v|^2\) is \(|v|^{-2}(I-2\widehat v\otimes\widehat v)\), a scalar multiple of a Euclidean reflection. Thus the transition map satisfies</p>
-<p>\[|dx|^2+dy^2=\frac{4}{Q^2}|du|^2,\qquad y=\frac{1-|u|^2}{Q}.\]</p>
+<div class="theorem exercise">
+<header>Exercise (Inversion and the transition map)</header><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:111:1" title="Edit exercise at source line 111" aria-label="Edit exercise in VS Code">Edit</a>
+<section>
+<p>Let \(I\) be inversion in the Euclidean sphere with center \(e_m\) and radius \(\sqrt2\), and let \(J(z',z_m)=(z',-z_m)\) be reflection in the hyperplane \(z_m=0\).</p>
+<ol class="wiki-enumerate decimal">
+<li>
+<p>Starting from the definition of spherical inversion, compute \(I(u)\) in coordinates. Show that \(\Phi=J\circ I\) has the coordinate expression above and maps the unit ball into the upper half-space.</p>
+</li>
+<li>
+<p>Show that \(I\) and \(J\) are involutions. Use this fact to compute \(\Phi^{-1}\) and derive the inverse formula displayed above; verify that it maps the upper half-space into the unit ball.</p>
+</li>
+<li>
+<p>Examine the images of \(0\), \(-e_m\), and points approaching \(e_m\). Explain how the unit sphere, apart from the inversion center, is sent to the boundary hyperplane and describe the role of the point at infinity.</p>
+</li>
+</ol>
+</section>
+</div>
+<div class="wiki-heading-with-edit"><h2>The differential of inversion and the half-space metric</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:120:1" title="Edit section at source line 120" aria-label="Edit section in VS Code">Edit</a></div>
+<p>To compute the metric under the transition map, first consider inversion about the Euclidean unit sphere,</p>
+<p>\[F(v)=\frac{v}{|v|^2},\qquad v\ne0.\]</p>
+<p>For a tangent vector \(h\in\mathbb R^m\), differentiation along \(v+th\) and the product rule give</p>
+<p>\[\begin{aligned}
+dF_v(h)
+&amp;=\left.\frac{d}{dt}\right|_{t=0}\frac{v+th}{|v+th|^2}\\
+&amp;=\frac{h}{|v|^2}-\frac{2\langle v,h\rangle_\delta}{|v|^4}v\\
+&amp;=\frac{1}{|v|^2}\bigl(h-2\langle\widehat v,h\rangle_\delta\widehat v\bigr),
+\qquad \widehat v=\frac{v}{|v|}.
+\end{aligned}\]</p>
+<p>Equivalently,</p>
+<p>\[dF_v=\frac1{|v|^2}\bigl(\operatorname{Id}-2\widehat v\otimes\widehat v\bigr),\]</p>
+<p>where \((\widehat v\otimes\widehat v)h=\langle\widehat v,h\rangle_\delta\widehat v\) is the orthogonal projection onto the line spanned by \(v\). Decompose \(h=h^\parallel+h^\perp\) into components parallel and perpendicular to \(v\). Then</p>
+<p>\[\bigl(\operatorname{Id}-2\widehat v\otimes\widehat v\bigr)h=-h^\parallel+h^\perp.\]</p>
+<p>Thus the expression in parentheses is reflection in the hyperplane \(v^\perp\): it is a Euclidean linear isometry. Inversion itself is not generally a Euclidean isometry, because its differential also has the scale factor \(|v|^{-2}\). It is conformal: \(|dF_v(h)|=|v|^{-2}|h|\).</p>
+<p>For inversion \(I_{e_m,\sqrt2}\), put \(v=u-e_m\) and \(Q=|v|^2\). Translation contributes no change to the differential, and the factor \(2\) gives</p>
+<p>\[d(I_{e_m,\sqrt2})_u=\frac2Q\bigl(\operatorname{Id}-2\widehat v\otimes\widehat v\bigr).\]</p>
+<p>The subsequent reflection \(J\) is a Euclidean isometry. Therefore, for every tangent vector \(h\),</p>
+<p>\[|d(J\circ I_{e_m,\sqrt2})_u(h)|^2=\frac4{Q^2}|h|^2.\]</p>
+<p>As an equality of quadratic forms, this is</p>
+<p>\[|dx|^2+dy^2=\frac4{Q^2}|du|^2,\qquad y=\frac{1-|u|^2}{Q}.\]</p>
 <p>Consequently</p>
 <p>\[\frac{|dx|^2+dy^2}{y^2}=\frac{4|du|^2}{(1-|u|^2)^2}.\]</p>
 <p>The upper half-space metric is therefore</p>
-<p>\[\boxed{\displaystyle g_{\mathbb U}=\frac{|dx|^2+dy^2}{y^2}.}\]</p>
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:147:1">\begin{equation}
+    g_{\mathbb U}=\frac{|dx|^2+dy^2}{y^2}.
+\end{equation}</p>
 <p>The transition map is an isometry, not merely a change that preserves angles. The boundary \(y=0\) and the sphere \(|u|=1\) are ideal boundaries, not points of the Riemannian manifold.</p>
 <div class="wiki-tikz"><img src="/assets/tikz/7f273ac98b810d075b35ff93e9c293dfbbae12afc1e11f7151d07500290bbb3e.svg" alt="TikZ diagram"></div>
-<div class="wiki-heading-with-edit"><h1>The connection and curvature</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:53:1" title="Edit section at source line 53" aria-label="Edit section in VS Code">Edit</a></div>
+<div class="wiki-heading-with-edit"><h1>The connection and curvature</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:164:1" title="Edit section at source line 164" aria-label="Edit section in VS Code">Edit</a></div>
 <p>For a conformal metric \(g=e^{2w}\delta\) on a Euclidean domain, the Koszul formula gives</p>
 <p>\[\nabla_XY=D_XY+X(w)Y+Y(w)X-\langle X,Y\rangle_\delta\,\operatorname{grad}_\delta w.\]</p>
 <p>In the half-space \(w=-\log y\). With \(\partial_a=\partial/\partial x^a\) for \(1\leq a\leq m-1\) and \(\partial_y=\partial/\partial y\), this gives</p>
@@ -189,7 +264,7 @@ article .theorem >
 <p>because \([E_a,E_m]=-E_a\). More generally, substitution of the same connection coefficients gives</p>
 <p>\[R(E_i,E_j)E_k=-\bigl(\delta_{jk}E_i-\delta_{ik}E_j\bigr).\]</p>
 <p>Since \(R\) is tensorial, this proves that every two-plane has sectional curvature \(-1\), including planes not spanned by members of the frame. Thus \(\operatorname{Ric}=-(m-1)g\) and \(\operatorname{Scal}=-m(m-1)\).</p>
-<div class="wiki-heading-with-edit"><h1>Distance and polar coordinates</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:75:1" title="Edit section at source line 75" aria-label="Edit section in VS Code">Edit</a></div>
+<div class="wiki-heading-with-edit"><h1>Distance and polar coordinates</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:186:1" title="Edit section at source line 186" aria-label="Edit section in VS Code">Edit</a></div>
 <p>In the ball write \(u=\rho\theta\), with \(0&lt;\rho&lt;1\) and \(\theta\in\mathbb S^{m-1}\). The Euclidean polar metric gives</p>
 <p>\[g_{\mathbb B}=\frac{4}{(1-\rho^2)^2}(d\rho^2+\rho^2g_{\mathbb S^{m-1}}).\]</p>
 <p>Define</p>
@@ -199,19 +274,19 @@ article .theorem >
 \boxed{\displaystyle g=dr^2+\sinh^2r\,g_{\mathbb S^{m-1}}.}\]</p>
 <p>This also shows that radial segments are unit-speed minimizing geodesics in the coordinate \(r\). The angular and radial directions are orthogonal, as predicted by the Gauss lemma. In particular \(\exp_0(r\theta)=\tanh(r/2)\theta\) when \(\theta\) is unit for the hyperbolic metric at \(0\) and its Euclidean direction is identified with a unit vector in \(\mathbb R^m\).</p>
 <p>The same formula applies about any point. Indeed, half-space translations \((x,y)\mapsto(x+a,y)\) and dilations \((x,y)\mapsto(\lambda x,\lambda y)\) preserve \(g_{\mathbb U}\) and act transitively. The infinite radial distance to \(|u|=1\) also implies completeness: a finite-length curve cannot escape the ball, and compact subsets have metrics uniformly equivalent to the Euclidean metric. Since polar coordinates extend uniquely along every ray to all \(r&gt;0\), there is no cut locus for the center, and by transitivity none for any point.</p>
-<div class="wiki-heading-with-edit"><h2>Distance formulas in the two models</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:88:1" title="Edit section at source line 88" aria-label="Edit section in VS Code">Edit</a></div>
+<div class="wiki-heading-with-edit"><h2>Distance formulas in the two models</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:199:1" title="Edit section at source line 199" aria-label="Edit section in VS Code">Edit</a></div>
 <p>For \(u,v\in\mathbb B^m\) and \((x,y),(x',y')\in\mathbb U^m\),</p>
 <p>\[\cosh d_{\mathbb B}(u,v)=1+\frac{2|u-v|^2}{(1-|u|^2)(1-|v|^2)},\]</p>
 <p>\[\cosh d_{\mathbb U}((x,y),(x',y'))=1+\frac{|x-x'|^2+(y-y')^2}{2yy'}.\]</p>
 <p>For the ball formula, the hyperboloid parametrization above gives the right side as minus the Lorentzian inner product of the two lifted points. A Lorentz isometry sends the first lift to \((0,1)\); the polar distance formula at the origin then identifies this quantity with \(\cosh d\). The half-space formula follows by substituting the inverse transition map. In particular, with base point \((0,1)\),</p>
 <p>\[\cosh r=\frac{|x|^2+y^2+1}{2y}.\]</p>
 <p>Vertical lines in the half-space and Euclidean semicircles orthogonal to \(y=0\) are geodesics; in the ball they correspond to diameters or arcs of circles orthogonal to the boundary. These descriptions concern the underlying curves, not Euclidean arclength parametrizations.</p>
-<div class="wiki-heading-with-edit"><h1>The Hessian of the distance function</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:97:1" title="Edit section at source line 97" aria-label="Edit section in VS Code">Edit</a></div>
+<div class="wiki-heading-with-edit"><h1>The Hessian of the distance function</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:208:1" title="Edit section at source line 208" aria-label="Edit section in VS Code">Edit</a></div>
 <p>Fix \(p\in\mathbb H^m\) and let \(r=d(p,\cdot)\). On \(\mathbb H^m\setminus\{p\}\), \(\nabla r=\partial_r\). Let \(X,Y\) be angular coordinate fields. The Koszul formula gives</p>
 <p>\[2\langle\nabla_X\partial_r,Y\rangle=\partial_r\langle X,Y\rangle
 =2\coth r\,\langle X,Y\rangle.\]</p>
 <p>Since \(\nabla_X\partial_r\) has no radial component and \(\nabla_{\partial_r}\partial_r=0\), we obtain</p>
-<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:103:1">\begin{equation}\label{hypHessian}
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:214:1">\begin{equation}\label{hypHessian}
 \boxed{\displaystyle \nabla^2r=\coth r\,(g-dr\otimes dr),\qquad \Delta r=(m-1)\coth r.}
 \end{equation}</p>
 <p>There is no cut locus, so the formula holds at every point other than \(p\).</p>
@@ -222,7 +297,7 @@ article .theorem >
 <p>Likewise the mixed entries vanish and \(\nabla^2u(\partial_y,\partial_y)=u/y^2\). Applying the chain rule to \(u=\cosh r\) gives</p>
 <p>\[\nabla^2u=\sinh r\,\nabla^2r+\cosh r\,dr\otimes dr,\]</p>
 <p>which yields \eqref{hypHessian}. This check also exhibits the analogy with \(\nabla^2(\cos r)=-\cos r\,g\) on the unit sphere.</p>
-<div class="wiki-heading-with-edit"><h1>Geodesic spheres and radial functions</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:116:1" title="Edit section at source line 116" aria-label="Edit section in VS Code">Edit</a></div>
+<div class="wiki-heading-with-edit"><h1>Geodesic spheres and radial functions</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:227:1" title="Edit section at source line 227" aria-label="Edit section in VS Code">Edit</a></div>
 <p>Let \(S_r(p)\) carry the outward unit normal \(\nu=\nabla r\). Following our sign convention,</p>
 <p>\[\mathrm{II}(X,Y)=\langle\nabla_XY,\nu\rangle=-\langle\nabla_X\nu,Y\rangle=-\coth r\,g(X,Y),\qquad X,Y\in TS_r(p).\]</p>
 <p>The covariant derivatives here are intrinsic to hyperbolic space. The principal curvatures with this convention are \(-\coth r\); reversing the normal or the convention reverses the signs.</p>
@@ -232,7 +307,7 @@ article .theorem >
 <p>In particular,</p>
 <p>\[\nabla^2\left(\frac{r^2}{2}\right)=dr\otimes dr+r\coth r\,(g-dr\otimes dr),\qquad \nabla^2(\cosh r)=\cosh r\,g.\]</p>
 <p>The squared distance is smooth at \(p\), and its Hessian there is \(g_p\); note that \(r\coth r\to1\) as \(r\downarrow0\). The model coefficient \(\coth r=s_{-1}'(r)/s_{-1}(r)\) arises from \(s_{-1}(r)=\sinh r\) and the Jacobi equation \(s''-s=0\). Compare <a href="/notes/SphereHessian/">The Hessian of the Distance Function on a Sphere</a> and <a href="/notes/Comparison/">Comparison theorems</a>.</p>
-<div class="wiki-heading-with-edit"><h1>References</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:129:1" title="Edit section at source line 129" aria-label="Edit section in VS Code">Edit</a></div>
+<div class="wiki-heading-with-edit"><h1>References</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:240:1" title="Edit section at source line 240" aria-label="Edit section in VS Code">Edit</a></div>
 <ol class="references"><li id="ref-LeeModels">[Lee] J. M. Lee, Riemannian Manifolds: An Introduction to Curvature, Springer, Chapter 3, model spaces of constant curvature.</li></ol>
 </article>
       <footer>Source-controlled math notes · GitHub Pages</footer>
