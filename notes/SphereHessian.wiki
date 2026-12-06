@@ -1,0 +1,131 @@
+\title{The Hessian of the Distance Function on a Sphere}
+
+The geometry of space forms provides the model calculations underlying the Hessian and Laplacian comparison theorems. We calculate the Hessian of the distance from a point on a sphere, first in geodesic polar coordinates and then by using the standard Euclidean embedding. The two methods exhibit, respectively, the geometry of geodesic spheres and the role of the second fundamental form of the ambient sphere.
+
+\section{Geodesic polar coordinates on the unit sphere}
+
+Let $\mathbb S^m=\{x\in\mathbb R^{m+1}:|x|=1\}$ carry its standard metric $g$, and fix $p\in\mathbb S^m$. Write $r(x)=d(p,x)$. The function $r$ is smooth on $\mathbb S^m\setminus\{p,-p\}$; throughout the local calculations below, $0<r<\pi$. We use the convention $$\nabla^2 f(X,Y)=\langle\nabla_X\nabla f,Y\rangle$$ 
+and $\Delta f=\operatorname{tr}_g\nabla^2 f$.
+
+For a unit vector $\theta\in T_p\mathbb S^m$, the great circle through $p$ with initial velocity $\theta$ is
+$$\gamma_\theta(t)=\cos t\,p+\sin t\,\theta.$$
+Indeed, $\gamma_\theta(0)=p$, $\gamma_\theta'(0)=\theta$, and $|\gamma_\theta'|=1$. Its acceleration is normal to the sphere, so it is a geodesic. Thus
+$$F(r,\theta)=\exp_p(r\theta)=\cos r\,p+\sin r\,\theta.$$
+The following meridian section illustrates the exponential map. The arrow $\theta$ is tangent at $p$, and the highlighted great-circle arc has length $r$.
+
+\begin{tikzpicture}[scale=1.15]
+\draw[gray] (0,0) circle (2);
+\draw[blue,very thick] (90:2) arc (90:30:2);
+\draw[dashed] (0,0)--(90:2) (0,0)--(30:2);
+\draw[->,thick] (0,2)--(1.15,2) node[right] {$\theta$};
+\draw (0,0.47) arc (90:30:0.47);
+\node at (0.34,0.62) {$r$};
+\fill (0,2) circle (1.5pt) node[above left] {$p$};
+\fill (30:2) circle (1.5pt) node[right] {$x=\exp_p(r\theta)$};
+\fill (0,0) circle (1.2pt) node[below left] {$0$};
+\end{tikzpicture}
+
+For $0<r<\pi$, this is the unique minimizing geodesic segment from $p$ to $F(r,\theta)$. Conversely, if $x\ne p,-p$, then
+$$r=\arccos\langle p,x\rangle,\qquad \theta=\frac{x-\cos r\,p}{\sin r}$$
+uniquely recover the coordinates. At $r=0$ and $r=\pi$ all angular directions give $p$ and $-p$, respectively.
+
+\subsection{The metric and the Gauss lemma}
+
+On a general Riemannian manifold, the Gauss lemma says that the radial geodesics $r\mapsto\exp_p(r\theta)$ are orthogonal to the geodesic spheres, wherever these polar coordinates are valid. As the radial geodesics have unit speed, the metric takes the form
+$$g=dr^2+\sum_{i,j=1}^{m-1}g_{ij}(r,\theta)\,d\theta^i d\theta^j.$$
+The lemma eliminates mixed radial-angular terms; it does not by itself determine the angular coefficients.
+
+For the sphere these coefficients follow from the explicit exponential map. Let $U,V\in T_\theta\mathbb S^{m-1}$, where $\mathbb S^{m-1}$ is the unit sphere in $T_p\mathbb S^m$. Then
+$$dF(U)=\sin r\,U,\qquad \partial_rF=-\sin r\,p+\cos r\,\theta.$$
+Since $U$ is orthogonal to both $p$ and $\theta$, $\langle\partial_rF,dF(U)\rangle=0$, directly verifying the Gauss lemma in this model. Moreover,
+$$\langle dF(U),dF(V)\rangle=\sin^2r\,\langle U,V\rangle.$$
+Consequently the pullback metric is
+\begin{equation}
+    g=dr^2+\sin^2r\,g_{\mathbb S^{m-1}}.
+\end{equation}
+The factorization of the angular metric by $\sin^2r$ is special to the spherical model; a general polar metric need not be a warped product with a fixed angular metric.
+
+\section{The Hessian in polar coordinates}
+
+Since $g(\partial_r,\partial_r)=1$ and $\partial_r$ is orthogonal to the angular directions, $\nabla r=\partial_r$. Also, the radial coordinate curves are geodesics, so $\nabla_{\partial_r}\partial_r=0$.
+
+Let $X,Y$ be angular coordinate vector fields, extended with $[\partial_r,X]=[\partial_r,Y]=0$. The Koszul formula yields
+$$2\langle\nabla_X\partial_r,Y\rangle=\partial_r\langle X,Y\rangle.$$
+As $\langle X,Y\rangle=\sin^2r\,g_{\mathbb S^{m-1}}(X,Y)$,
+$$\partial_r\langle X,Y\rangle=2\cot r\,\langle X,Y\rangle.$$
+Furthermore $\langle\nabla_X\partial_r,\partial_r\rangle=\frac12X|\partial_r|^2=0$. Thus 
+$$\nabla_X\partial_r=\cot r\,X$$ 
+for angular $X$. Since the covariant derivative is tensorial in $X$, the same pointwise identity holds for any vector tangent to the geodesic sphere.
+
+Decomposing an arbitrary vector into radial and angular components gives
+\begin{equation}\label{sphereHessian}
+\nabla^2r=\cot r\,(g-dr\otimes dr),\qquad 0<r<\pi.
+\end{equation}
+The Hessian vanishes in the radial direction and acts as $\cot r$ times the metric in directions tangent to the geodesic sphere. Taking the trace yields
+$$\Delta r=(m-1)\cot r.$$
+
+\section{A calculation using the Euclidean embedding}
+
+Define 
+$$u(x)=\langle p,x\rangle$$ 
+on $\mathbb S^m$. Since $u=\cos r$, it suffices to compute its intrinsic gradient and Hessian. Orthogonal projection of the ambient vector $p$ onto $T_x\mathbb S^m$ gives
+$$\nabla u=p-u x,\qquad |\nabla u|^2=1-u^2.$$
+Let $D$ denote the Levi-Civita connection of the Euclidean ambient space. If $X$ is tangent to the sphere, then
+$$D_X(\nabla u)=-X(u)x-uX.$$
+Taking the tangential component shows that $\nabla_X\nabla u=-uX$. Hence
+$$\nabla^2u=-u g.$$
+On the other hand the Hessian chain rule for $u=\cos r$ gives
+$$\nabla^2u=-\sin r\,\nabla^2r-\cos r\,dr\otimes dr.$$
+Equating the two expressions and dividing by $\sin r>0$ recovers \eqref{sphereHessian}.
+
+\section{Geodesic spheres and radial functions}
+
+Let $S_r(p)$ be the geodesic sphere of radius $r$: 
+\[
+S_r(p)=\{x\in\mathbb S^m:d(p,x)=r\},
+\qquad 0<r<\pi
+\]
+with outward unit normal $\nu=\nabla r$. We use the convention
+$$\mathrm{II}(X,Y)=\langle\nabla_XY,\nu\rangle=-\langle\nabla_X\nu,Y\rangle,\qquad X,Y\in TS_r(p),$$
+where $\nabla$ is the connection of $\mathbb S^m$. The equality follows by differentiating $\langle Y,\nu\rangle=0$. Thus the second fundamental form and the Hessian are related by
+$$\mathrm{II}(X,Y)=-\nabla^2r(X,Y),\qquad \mathrm{II}=-\cot r\,g|_{TS_r(p)}.$$
+In particular, $S_{\pi/2}(p)$ is totally geodesic. The sign of $\mathrm{II}$ changes if the unit normal is reversed.
+
+For $0<r<\pi/2$, the following schematic depicts a normal section of $S_r(p)$: $\nu$ points outward, while the normal component of $\nabla_X X$ points inward. It illustrates the chosen sign convention; it is not an ambient Euclidean drawing of the entire spherical manifold.
+
+\begin{tikzpicture}[scale=1.05]
+\draw[blue,thick] (0,0) circle (1.4);
+\fill (0,0) circle (1.5pt) node[below left] {$p$};
+\fill (1.4,0) circle (1.5pt) node[below right] {$x$};
+\draw[dashed] (0,0)--(1.4,0) node[midway,below] {$r$};
+\draw[->,thick] (1.4,0)--(2.35,0) node[right] {$\nu=\nabla r$};
+\draw[->,thick] (1.4,0)--(1.4,1) node[above] {$X$};
+\draw[->,red,thick] (1.4,0)--(0.65,0) node[above,near end] {$(\nabla_X X)^\perp$};
+\node[blue] at (-1.65,1.25) {$S_r(p)$};
+\end{tikzpicture}
+
+For a smooth function $\psi:(0,\pi)\to\mathbb R$, the chain rule and \eqref{sphereHessian} give
+$$\nabla^2(\psi\circ r)=\psi''(r)\,dr\otimes dr+\psi'(r)\cot r\,(g-dr\otimes dr),$$
+and hence
+$$\Delta(\psi\circ r)=\psi''(r)+(m-1)\cot r\,\psi'(r).$$
+In particular,
+$$\nabla^2\left(\frac{r^2}{2}\right)=dr\otimes dr+r\cot r\,(g-dr\otimes dr),\qquad \nabla^2(\cos r)=-\cos r\,g.$$
+Although $r$ is not smooth at $p$, $r^2/2$ is smooth near $p$, and its Hessian at $p$ is $g_p$; this also agrees with $r\cot r\to1$.
+
+\section{The positive-curvature model and comparison}
+
+Let $\mathbb S_K^m$ be the sphere of radius $1/\sqrt K$ with its induced metric, where $K>0$. Its sectional curvature is $K$, and for $0<r<\pi/\sqrt K$ the metric in geodesic polar coordinates is
+$$g=dr^2+\frac{\sin^2(\sqrt K\,r)}{K}\,g_{\mathbb S^{m-1}}.$$
+The same calculation yields
+$$\boxed{\displaystyle \nabla^2r=\sqrt K\cot(\sqrt K\,r)(g-dr\otimes dr),\qquad \Delta r=(m-1)\sqrt K\cot(\sqrt K\,r).}$$
+The upper endpoint is the cut point of $p$; neither displayed formula is asserted there.
+
+More generally, define
+$$s_K(r)=\begin{cases}
+\dfrac{\sin(\sqrt K\,r)}{\sqrt K},&K>0,\\
+r,&K=0,\\
+\dfrac{\sinh(\sqrt{-K}\,r)}{\sqrt{-K}},&K<0.
+\end{cases}$$
+Then $s_K''+Ks_K=0$, $s_K(0)=0$, and $s_K'(0)=1$. On the simply connected space form of curvature $K$, in the region where $r$ is smooth and $s_K(r)>0$,
+$$\nabla^2r=\frac{s_K'(r)}{s_K(r)}(g-dr\otimes dr).$$
+The function $s_K$ also describes the length of angular Jacobi fields with the standard initial conditions. This connects the model calculation to Hessian comparison, where the Jacobi equation and curvature bounds control the Hessian of distance on a general manifold. See also [[Comparison]].

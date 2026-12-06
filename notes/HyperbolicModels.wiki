@@ -1,0 +1,132 @@
+\title{The Poincaré Models and the Hessian of Distance}
+
+Hyperbolic space provides the constant negative curvature model in the Hessian and Laplacian comparison theorems. We develop the Poincaré ball and upper half-space models of curvature $-1$, derive their metrics and transition map, compute the curvature, and study the Hessian of distance. The Euclidean Levi-Civita connection is denoted by $D$. We write $m\geq2$ for the dimension and use $\nabla^2 f(X,Y)=\langle\nabla_X\nabla f,Y\rangle$ and $\Delta f=\operatorname{tr}_g\nabla^2 f$.
+
+\section{The Poincaré ball from the hyperboloid}
+
+Let $\mathbb R^{m,1}=\mathbb R^m\times\mathbb R$ have Lorentzian inner product
+$$\langle(\xi,t),(\eta,s)\rangle_L=\xi\cdot\eta-ts.$$
+The upper sheet
+$$\mathcal H^m=\{(\xi,t):t^2-|\xi|^2=1,\ t>0\}$$
+has a positive definite induced metric: a tangent vector $(v,a)$ satisfies $\xi\cdot v=ta$, so $|v|^2-a^2\geq |v|^2/t^2>0$ unless it is zero. We use this model only to derive the ball coordinates and metric.
+
+Project from $(0,-1)$ to the plane $t=0$. The resulting coordinate and its inverse are
+$$u=\frac{\xi}{t+1},\qquad \xi=\frac{2u}{1-|u|^2},\qquad t=\frac{1+|u|^2}{1-|u|^2},\qquad |u|<1.$$
+Indeed, the hyperboloid equation gives $|u|^2=(t-1)/(t+1)<1$, and solving for $t$ gives the inverse. The projection sends $(0,1)$ to $u=0$.
+
+Let $q=1-|u|^2$. Differentiating, where $u\cdot du$ is the Euclidean one-form, gives
+$$d\xi=\frac{2}{q}\,du+\frac{4u}{q^2}(u\cdot du),\qquad dt=\frac{4}{q^2}(u\cdot du).$$
+Therefore the cross terms cancel in $|d\xi|^2-dt^2$, yielding the Poincaré ball metric
+$$\boxed{\displaystyle g_{\mathbb B}=\frac{4|du|^2}{(1-|u|^2)^2},\qquad \mathbb B^m=\{u\in\mathbb R^m:|u|<1\}.}$$
+Here $|du|^2=\sum_{i=1}^m(du^i)^2$. This is a conformal multiple of the Euclidean metric, so Euclidean and hyperbolic angles agree.
+
+\section{The upper half-space and the transition map}
+
+Write $u=(u',u_m)$ with $u'\in\mathbb R^{m-1}$ and put
+$$Q=|u'|^2+(1-u_m)^2=|u-e_m|^2.$$
+Inversion in the sphere centered at $e_m$ with squared radius $2$, followed by reflection in the last coordinate, defines
+$$x=\frac{2u'}{Q},\qquad y=\frac{1-|u|^2}{Q}.$$
+Since $|u|<1$, the image lies in $\mathbb U^m=\{(x,y)\in\mathbb R^{m-1}\times\mathbb R:y>0\}$. Its inverse is
+$$u'=\frac{2x}{P},\qquad u_m=\frac{|x|^2+y^2-1}{P},\qquad P=|x|^2+(y+1)^2.$$
+For example, $u=0$ maps to $(0,1)$. Direct substitution verifies that the maps are inverse.
+
+To derive the metric, note that the differential of inversion $v\mapsto v/|v|^2$ is $|v|^{-2}(I-2\widehat v\otimes\widehat v)$, a scalar multiple of a Euclidean reflection. Thus the transition map satisfies
+$$|dx|^2+dy^2=\frac{4}{Q^2}|du|^2,\qquad y=\frac{1-|u|^2}{Q}.$$
+Consequently
+$$\frac{|dx|^2+dy^2}{y^2}=\frac{4|du|^2}{(1-|u|^2)^2}.$$
+The upper half-space metric is therefore
+$$\boxed{\displaystyle g_{\mathbb U}=\frac{|dx|^2+dy^2}{y^2}.}$$
+The transition map is an isometry, not merely a change that preserves angles. The boundary $y=0$ and the sphere $|u|=1$ are ideal boundaries, not points of the Riemannian manifold.
+
+\begin{tikzpicture}[scale=1.0]
+\draw[thick] (0,0) circle (1.35);
+\fill (0,0) circle (1.5pt) node[below] {$0$};
+\fill (0,1.35) circle (1.5pt) node[above] {$e_m$};
+\node at (0,-1.8) {Poincar\'e ball};
+\draw[->,thick] (1.75,0)--(3.1,0) node[midway,above] {$\Phi$};
+\draw[thick] (3.6,-0.9)--(6.2,-0.9);
+\fill (4.9,0.2) circle (1.5pt) node[right] {$(0,1)$};
+\node at (4.9,-1.35) {$y=0$};
+\node at (4.9,1.2) {upper half-space};
+\end{tikzpicture}
+
+\section{The connection and curvature}
+
+For a conformal metric $g=e^{2w}\delta$ on a Euclidean domain, the Koszul formula gives
+$$\nabla_XY=D_XY+X(w)Y+Y(w)X-\langle X,Y\rangle_\delta\,\operatorname{grad}_\delta w.$$
+In the half-space $w=-\log y$. With $\partial_a=\partial/\partial x^a$ for $1\leq a\leq m-1$ and $\partial_y=\partial/\partial y$, this gives
+$$\nabla_{\partial_a}\partial_b=\frac{\delta_{ab}}{y}\partial_y,\qquad
+\nabla_{\partial_a}\partial_y=\nabla_{\partial_y}\partial_a=-\frac1y\partial_a,\qquad
+\nabla_{\partial_y}\partial_y=-\frac1y\partial_y.$$
+For example, $\partial_yw=-1/y$ and $\operatorname{grad}_\delta w=-y^{-1}\partial_y$; substitution gives the first identity.
+
+Set $E_a=y\partial_a$ and $E_m=y\partial_y$. This frame is orthonormal for $g_{\mathbb U}$. Applying the product rule to the coordinate formulas yields
+$$\nabla_{E_a}E_b=\delta_{ab}E_m,\qquad \nabla_{E_a}E_m=-E_a,\qquad \nabla_{E_m}E_a=\nabla_{E_m}E_m=0,$$
+with brackets $[E_a,E_b]=0$ and $[E_m,E_a]=E_a$.
+
+We use $R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$. For distinct horizontal indices,
+$$R(E_a,E_b)E_b=\nabla_{E_a}E_m=-E_a.$$
+Similarly,
+$$R(E_a,E_m)E_m=-\nabla_{[E_a,E_m]}E_m=-E_a,$$
+because $[E_a,E_m]=-E_a$. More generally, substitution of the same connection coefficients gives
+$$R(E_i,E_j)E_k=-\bigl(\delta_{jk}E_i-\delta_{ik}E_j\bigr).$$
+Since $R$ is tensorial, this proves that every two-plane has sectional curvature $-1$, including planes not spanned by members of the frame. Thus $\operatorname{Ric}=-(m-1)g$ and $\operatorname{Scal}=-m(m-1)$.
+
+\section{Distance and polar coordinates}
+
+In the ball write $u=\rho\theta$, with $0<\rho<1$ and $\theta\in\mathbb S^{m-1}$. The Euclidean polar metric gives
+$$g_{\mathbb B}=\frac{4}{(1-\rho^2)^2}(d\rho^2+\rho^2g_{\mathbb S^{m-1}}).$$
+Define
+$$r=\int_0^\rho\frac{2\,ds}{1-s^2}=2\operatorname{artanh}\rho=\log\frac{1+\rho}{1-\rho}.$$
+This is the distance from $0$: any piecewise smooth curve from $0$ to radius $\rho$ has length at least the integral above, while the radial segment attains it. Equivalently, its length is bounded below by the total variation of the integral of $2\,d\rho/(1-\rho^2)$. Therefore $\rho=\tanh(r/2)$ and
+$$\frac{2\rho}{1-\rho^2}=\sinh r,\qquad
+\boxed{\displaystyle g=dr^2+\sinh^2r\,g_{\mathbb S^{m-1}}.}$$
+This also shows that radial segments are unit-speed minimizing geodesics in the coordinate $r$. The angular and radial directions are orthogonal, as predicted by the Gauss lemma. In particular $\exp_0(r\theta)=\tanh(r/2)\theta$ when $\theta$ is unit for the hyperbolic metric at $0$ and its Euclidean direction is identified with a unit vector in $\mathbb R^m$.
+
+The same formula applies about any point. Indeed, half-space translations $(x,y)\mapsto(x+a,y)$ and dilations $(x,y)\mapsto(\lambda x,\lambda y)$ preserve $g_{\mathbb U}$ and act transitively. The infinite radial distance to $|u|=1$ also implies completeness: a finite-length curve cannot escape the ball, and compact subsets have metrics uniformly equivalent to the Euclidean metric. Since polar coordinates extend uniquely along every ray to all $r>0$, there is no cut locus for the center, and by transitivity none for any point.
+
+\subsection{Distance formulas in the two models}
+
+For $u,v\in\mathbb B^m$ and $(x,y),(x',y')\in\mathbb U^m$,
+$$\cosh d_{\mathbb B}(u,v)=1+\frac{2|u-v|^2}{(1-|u|^2)(1-|v|^2)},$$
+$$\cosh d_{\mathbb U}((x,y),(x',y'))=1+\frac{|x-x'|^2+(y-y')^2}{2yy'}.$$
+For the ball formula, the hyperboloid parametrization above gives the right side as minus the Lorentzian inner product of the two lifted points. A Lorentz isometry sends the first lift to $(0,1)$; the polar distance formula at the origin then identifies this quantity with $\cosh d$. The half-space formula follows by substituting the inverse transition map. In particular, with base point $(0,1)$,
+$$\cosh r=\frac{|x|^2+y^2+1}{2y}.$$
+Vertical lines in the half-space and Euclidean semicircles orthogonal to $y=0$ are geodesics; in the ball they correspond to diameters or arcs of circles orthogonal to the boundary. These descriptions concern the underlying curves, not Euclidean arclength parametrizations.
+
+\section{The Hessian of the distance function}
+
+Fix $p\in\mathbb H^m$ and let $r=d(p,\cdot)$. On $\mathbb H^m\setminus\{p\}$, $\nabla r=\partial_r$. Let $X,Y$ be angular coordinate fields. The Koszul formula gives
+$$2\langle\nabla_X\partial_r,Y\rangle=\partial_r\langle X,Y\rangle
+=2\coth r\,\langle X,Y\rangle.$$
+Since $\nabla_X\partial_r$ has no radial component and $\nabla_{\partial_r}\partial_r=0$, we obtain
+\begin{equation}\label{hypHessian}
+\boxed{\displaystyle \nabla^2r=\coth r\,(g-dr\otimes dr),\qquad \Delta r=(m-1)\coth r.}
+\end{equation}
+There is no cut locus, so the formula holds at every point other than $p$.
+
+For a second verification directly in the upper half-space, take $p=(0,1)$ and $u=\cosh r=(|x|^2+y^2+1)/(2y)$. Using the connection coefficients above, one computes
+$$\nabla^2 u=u g.$$
+For example, $\partial_a\partial_bu=\delta_{ab}/y$ and $\nabla_{\partial_a}\partial_b=\delta_{ab}\partial_y/y$, so
+$$\nabla^2u(\partial_a,\partial_b)=\frac{\delta_{ab}}{y}-\frac{\delta_{ab}}{y}\partial_yu=\frac{u}{y^2}\delta_{ab}.$$
+Likewise the mixed entries vanish and $\nabla^2u(\partial_y,\partial_y)=u/y^2$. Applying the chain rule to $u=\cosh r$ gives
+$$\nabla^2u=\sinh r\,\nabla^2r+\cosh r\,dr\otimes dr,$$
+which yields \eqref{hypHessian}. This check also exhibits the analogy with $\nabla^2(\cos r)=-\cos r\,g$ on the unit sphere.
+
+\section{Geodesic spheres and radial functions}
+
+Let $S_r(p)$ carry the outward unit normal $\nu=\nabla r$. Following our sign convention,
+$$\mathrm{II}(X,Y)=\langle\nabla_XY,\nu\rangle=-\langle\nabla_X\nu,Y\rangle=-\coth r\,g(X,Y),\qquad X,Y\in TS_r(p).$$
+The covariant derivatives here are intrinsic to hyperbolic space. The principal curvatures with this convention are $-\coth r$; reversing the normal or the convention reverses the signs.
+
+For $f=\psi(r)$,
+$$\nabla^2f=\psi''(r)dr\otimes dr+\psi'(r)\coth r\,(g-dr\otimes dr),\qquad
+\Delta f=\psi''(r)+(m-1)\coth r\,\psi'(r).$$
+In particular,
+$$\nabla^2\left(\frac{r^2}{2}\right)=dr\otimes dr+r\coth r\,(g-dr\otimes dr),\qquad \nabla^2(\cosh r)=\cosh r\,g.$$
+The squared distance is smooth at $p$, and its Hessian there is $g_p$; note that $r\coth r\to1$ as $r\downarrow0$. The model coefficient $\coth r=s_{-1}'(r)/s_{-1}(r)$ arises from $s_{-1}(r)=\sinh r$ and the Jacobi equation $s''-s=0$. Compare [[SphereHessian]] and [[Comparison]].
+
+\section{References}
+\begin{references}
+\bibitem[Lee]{LeeModels} J. M. Lee, Riemannian Manifolds: An Introduction to Curvature, Springer, Chapter 3, model spaces of constant curvature.
+\end{references}

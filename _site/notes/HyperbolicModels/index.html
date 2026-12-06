@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>The Poincaré Models and the Hessian of Distance · Mathematical Notes</title>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/assets/wiki.css">
+  <script>
+    // Set theme before painting to avoid a light-mode flash.
+    (function () {
+      var choice;
+      try { choice = localStorage.getItem('math-wiki-theme'); } catch (e) {}
+      var dark = choice === 'dark' || (choice !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams',
+        packages: {'[+]': ['ams']},
+        macros: {
+          dbb: '\\bar{\\partial}_b',
+          Ric: '\\operatorname{Ric}',
+          di: '\\operatorname{div}',
+          trace: '\\operatorname{tr}',
+          "grad": "\\operatorname{grad}", "dimension": "\\operatorname{dim}", "trace": "\\operatorname{tr}", "di": "\\operatorname{div}", "ricci": "\\operatorname{Ric}", "sc": "\\operatorname{Scal}", "tor": "\\operatorname{Tor}", "dist": "\\operatorname{dist}", "hess": "\\operatorname{Hess}", "Span": "\\operatorname{span}", "rank": "\\operatorname{rank}", "supp": "\\operatorname{supp}", "id": "\\operatorname{Id}", "Cl": "\\operatorname{Cl}", "zz": "\\mathbb Z", "rr": "\\mathbb R", "cc": "\\mathbb C", "qq": "\\mathbb Q", "ss": "\\mathbb S", "oo": "\\infty", "db": "\\partial_b", "dbb": "\\bar{\\partial}_b", "lap": "\\Delta", "fint": "\\mathop{\\int\\mkern-17mu-}\\nolimits", "la": "\\langle", "ra": "\\rangle", "dd": "\\,\\mathrm{d}v_g", "ip": ["\\langle #1,#2\\rangle", 2]
+        }
+      },
+      options: {skipHtmlTags: ['script','noscript','style','textarea','pre','code']}
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style id="wiki-section-jump-css">
+
+/* Chapter Edit links */
+
+article .wiki-heading-with-edit {
+    position: relative;
+}
+
+article .wiki-heading-with-edit > .wiki-source-jump {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+
+    font: normal 0.76rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: 0.55;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Theorem Edit links */
+
+article .theorem {
+    position: relative;
+}
+
+article .theorem > .wiki-source-jump {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.65rem;
+
+    font: normal 0.73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: 0.50;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
+/* Hover and keyboard focus */
+
+article .wiki-heading-with-edit >
+.wiki-source-jump:hover,
+
+article .wiki-heading-with-edit >
+.wiki-source-jump:focus-visible,
+
+article .theorem >
+.wiki-source-jump:hover,
+
+article .theorem >
+.wiki-source-jump:focus-visible {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Small screens */
+
+@media (max-width: 700px) {
+    article .wiki-heading-with-edit >
+    .wiki-source-jump {
+        position: static;
+        display: block;
+        text-align: right;
+        transform: none;
+        margin-top: -0.4em;
+    }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/notes/">∑ &nbsp; Mathematical Notes</a>
+    <div class="header-actions">
+      <span class="right">Personal wiki</span>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">☾ Dark</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-index" href="/notes/">All notes</a>
+      <input id="search" type="search" placeholder="Search notes…" aria-label="Search notes">
+      <div id="results"></div>
+      <div id="page-toc" class="page-toc" aria-label="Contents of this page" hidden>
+        <div class="toc-heading">On this page</div>
+        <ul id="page-toc-list"></ul>
+      </div>
+      <div class="aside-help">Links: <code>[[Sas]]</code><br>Formulas: <code>$...$</code></div>
+    </aside>
+    <main>
+      <nav><div class="wiki-breadcrumbs" aria-label="Breadcrumb"><span class="breadcrumb-separator"><a class="wiki-home-link" href="/notes/">All notes</a> › </span><span class="breadcrumb-current" aria-current="page">The Poincaré Models and the Hessian of Distance</span></div></nav>
+      <h1>The Poincaré Models and the Hessian of Distance</h1>
+      <article><p>Hyperbolic space provides the constant negative curvature model in the Hessian and Laplacian comparison theorems. We develop the Poincaré ball and upper half-space models of curvature \(-1\), derive their metrics and transition map, compute the curvature, and study the Hessian of distance. The Euclidean Levi-Civita connection is denoted by \(D\). We write \(m\geq2\) for the dimension and use \(\nabla^2 f(X,Y)=\langle\nabla_X\nabla f,Y\rangle\) and \(\Delta f=\operatorname{tr}_g\nabla^2 f\).</p>
+<div class="wiki-heading-with-edit"><h1>The Poincaré ball from the hyperboloid</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:5:1" title="Edit section at source line 5" aria-label="Edit section in VS Code">Edit</a></div>
+<p>Let \(\mathbb R^{m,1}=\mathbb R^m\times\mathbb R\) have Lorentzian inner product</p>
+<p>\[\langle(\xi,t),(\eta,s)\rangle_L=\xi\cdot\eta-ts.\]</p>
+<p>The upper sheet</p>
+<p>\[\mathcal H^m=\{(\xi,t):t^2-|\xi|^2=1,\ t&gt;0\}\]</p>
+<p>has a positive definite induced metric: a tangent vector \((v,a)\) satisfies \(\xi\cdot v=ta\), so \(|v|^2-a^2\geq |v|^2/t^2&gt;0\) unless it is zero. We use this model only to derive the ball coordinates and metric.</p>
+<p>Project from \((0,-1)\) to the plane \(t=0\). The resulting coordinate and its inverse are</p>
+<p>\[u=\frac{\xi}{t+1},\qquad \xi=\frac{2u}{1-|u|^2},\qquad t=\frac{1+|u|^2}{1-|u|^2},\qquad |u|&lt;1.\]</p>
+<p>Indeed, the hyperboloid equation gives \(|u|^2=(t-1)/(t+1)&lt;1\), and solving for \(t\) gives the inverse. The projection sends \((0,1)\) to \(u=0\).</p>
+<p>Let \(q=1-|u|^2\). Differentiating, where \(u\cdot du\) is the Euclidean one-form, gives</p>
+<p>\[d\xi=\frac{2}{q}\,du+\frac{4u}{q^2}(u\cdot du),\qquad dt=\frac{4}{q^2}(u\cdot du).\]</p>
+<p>Therefore the cross terms cancel in \(|d\xi|^2-dt^2\), yielding the Poincaré ball metric</p>
+<p>\[\boxed{\displaystyle g_{\mathbb B}=\frac{4|du|^2}{(1-|u|^2)^2},\qquad \mathbb B^m=\{u\in\mathbb R^m:|u|&lt;1\}.}\]</p>
+<p>Here \(|du|^2=\sum_{i=1}^m(du^i)^2\). This is a conformal multiple of the Euclidean metric, so Euclidean and hyperbolic angles agree.</p>
+<div class="wiki-heading-with-edit"><h1>The upper half-space and the transition map</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:23:1" title="Edit section at source line 23" aria-label="Edit section in VS Code">Edit</a></div>
+<p>Write \(u=(u',u_m)\) with \(u'\in\mathbb R^{m-1}\) and put</p>
+<p>\[Q=|u'|^2+(1-u_m)^2=|u-e_m|^2.\]</p>
+<p>Inversion in the sphere centered at \(e_m\) with squared radius \(2\), followed by reflection in the last coordinate, defines</p>
+<p>\[x=\frac{2u'}{Q},\qquad y=\frac{1-|u|^2}{Q}.\]</p>
+<p>Since \(|u|&lt;1\), the image lies in \(\mathbb U^m=\{(x,y)\in\mathbb R^{m-1}\times\mathbb R:y&gt;0\}\). Its inverse is</p>
+<p>\[u'=\frac{2x}{P},\qquad u_m=\frac{|x|^2+y^2-1}{P},\qquad P=|x|^2+(y+1)^2.\]</p>
+<p>For example, \(u=0\) maps to \((0,1)\). Direct substitution verifies that the maps are inverse.</p>
+<p>To derive the metric, note that the differential of inversion \(v\mapsto v/|v|^2\) is \(|v|^{-2}(I-2\widehat v\otimes\widehat v)\), a scalar multiple of a Euclidean reflection. Thus the transition map satisfies</p>
+<p>\[|dx|^2+dy^2=\frac{4}{Q^2}|du|^2,\qquad y=\frac{1-|u|^2}{Q}.\]</p>
+<p>Consequently</p>
+<p>\[\frac{|dx|^2+dy^2}{y^2}=\frac{4|du|^2}{(1-|u|^2)^2}.\]</p>
+<p>The upper half-space metric is therefore</p>
+<p>\[\boxed{\displaystyle g_{\mathbb U}=\frac{|dx|^2+dy^2}{y^2}.}\]</p>
+<p>The transition map is an isometry, not merely a change that preserves angles. The boundary \(y=0\) and the sphere \(|u|=1\) are ideal boundaries, not points of the Riemannian manifold.</p>
+<div class="wiki-tikz"><img src="/assets/tikz/7f273ac98b810d075b35ff93e9c293dfbbae12afc1e11f7151d07500290bbb3e.svg" alt="TikZ diagram"></div>
+<div class="wiki-heading-with-edit"><h1>The connection and curvature</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:53:1" title="Edit section at source line 53" aria-label="Edit section in VS Code">Edit</a></div>
+<p>For a conformal metric \(g=e^{2w}\delta\) on a Euclidean domain, the Koszul formula gives</p>
+<p>\[\nabla_XY=D_XY+X(w)Y+Y(w)X-\langle X,Y\rangle_\delta\,\operatorname{grad}_\delta w.\]</p>
+<p>In the half-space \(w=-\log y\). With \(\partial_a=\partial/\partial x^a\) for \(1\leq a\leq m-1\) and \(\partial_y=\partial/\partial y\), this gives</p>
+<p>\[\nabla_{\partial_a}\partial_b=\frac{\delta_{ab}}{y}\partial_y,\qquad
+\nabla_{\partial_a}\partial_y=\nabla_{\partial_y}\partial_a=-\frac1y\partial_a,\qquad
+\nabla_{\partial_y}\partial_y=-\frac1y\partial_y.\]</p>
+<p>For example, \(\partial_yw=-1/y\) and \(\operatorname{grad}_\delta w=-y^{-1}\partial_y\); substitution gives the first identity.</p>
+<p>Set \(E_a=y\partial_a\) and \(E_m=y\partial_y\). This frame is orthonormal for \(g_{\mathbb U}\). Applying the product rule to the coordinate formulas yields</p>
+<p>\[\nabla_{E_a}E_b=\delta_{ab}E_m,\qquad \nabla_{E_a}E_m=-E_a,\qquad \nabla_{E_m}E_a=\nabla_{E_m}E_m=0,\]</p>
+<p>with brackets \([E_a,E_b]=0\) and \([E_m,E_a]=E_a\).</p>
+<p>We use \(R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z\). For distinct horizontal indices,</p>
+<p>\[R(E_a,E_b)E_b=\nabla_{E_a}E_m=-E_a.\]</p>
+<p>Similarly,</p>
+<p>\[R(E_a,E_m)E_m=-\nabla_{[E_a,E_m]}E_m=-E_a,\]</p>
+<p>because \([E_a,E_m]=-E_a\). More generally, substitution of the same connection coefficients gives</p>
+<p>\[R(E_i,E_j)E_k=-\bigl(\delta_{jk}E_i-\delta_{ik}E_j\bigr).\]</p>
+<p>Since \(R\) is tensorial, this proves that every two-plane has sectional curvature \(-1\), including planes not spanned by members of the frame. Thus \(\operatorname{Ric}=-(m-1)g\) and \(\operatorname{Scal}=-m(m-1)\).</p>
+<div class="wiki-heading-with-edit"><h1>Distance and polar coordinates</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:75:1" title="Edit section at source line 75" aria-label="Edit section in VS Code">Edit</a></div>
+<p>In the ball write \(u=\rho\theta\), with \(0&lt;\rho&lt;1\) and \(\theta\in\mathbb S^{m-1}\). The Euclidean polar metric gives</p>
+<p>\[g_{\mathbb B}=\frac{4}{(1-\rho^2)^2}(d\rho^2+\rho^2g_{\mathbb S^{m-1}}).\]</p>
+<p>Define</p>
+<p>\[r=\int_0^\rho\frac{2\,ds}{1-s^2}=2\operatorname{artanh}\rho=\log\frac{1+\rho}{1-\rho}.\]</p>
+<p>This is the distance from \(0\): any piecewise smooth curve from \(0\) to radius \(\rho\) has length at least the integral above, while the radial segment attains it. Equivalently, its length is bounded below by the total variation of the integral of \(2\,d\rho/(1-\rho^2)\). Therefore \(\rho=\tanh(r/2)\) and</p>
+<p>\[\frac{2\rho}{1-\rho^2}=\sinh r,\qquad
+\boxed{\displaystyle g=dr^2+\sinh^2r\,g_{\mathbb S^{m-1}}.}\]</p>
+<p>This also shows that radial segments are unit-speed minimizing geodesics in the coordinate \(r\). The angular and radial directions are orthogonal, as predicted by the Gauss lemma. In particular \(\exp_0(r\theta)=\tanh(r/2)\theta\) when \(\theta\) is unit for the hyperbolic metric at \(0\) and its Euclidean direction is identified with a unit vector in \(\mathbb R^m\).</p>
+<p>The same formula applies about any point. Indeed, half-space translations \((x,y)\mapsto(x+a,y)\) and dilations \((x,y)\mapsto(\lambda x,\lambda y)\) preserve \(g_{\mathbb U}\) and act transitively. The infinite radial distance to \(|u|=1\) also implies completeness: a finite-length curve cannot escape the ball, and compact subsets have metrics uniformly equivalent to the Euclidean metric. Since polar coordinates extend uniquely along every ray to all \(r&gt;0\), there is no cut locus for the center, and by transitivity none for any point.</p>
+<div class="wiki-heading-with-edit"><h2>Distance formulas in the two models</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:88:1" title="Edit section at source line 88" aria-label="Edit section in VS Code">Edit</a></div>
+<p>For \(u,v\in\mathbb B^m\) and \((x,y),(x',y')\in\mathbb U^m\),</p>
+<p>\[\cosh d_{\mathbb B}(u,v)=1+\frac{2|u-v|^2}{(1-|u|^2)(1-|v|^2)},\]</p>
+<p>\[\cosh d_{\mathbb U}((x,y),(x',y'))=1+\frac{|x-x'|^2+(y-y')^2}{2yy'}.\]</p>
+<p>For the ball formula, the hyperboloid parametrization above gives the right side as minus the Lorentzian inner product of the two lifted points. A Lorentz isometry sends the first lift to \((0,1)\); the polar distance formula at the origin then identifies this quantity with \(\cosh d\). The half-space formula follows by substituting the inverse transition map. In particular, with base point \((0,1)\),</p>
+<p>\[\cosh r=\frac{|x|^2+y^2+1}{2y}.\]</p>
+<p>Vertical lines in the half-space and Euclidean semicircles orthogonal to \(y=0\) are geodesics; in the ball they correspond to diameters or arcs of circles orthogonal to the boundary. These descriptions concern the underlying curves, not Euclidean arclength parametrizations.</p>
+<div class="wiki-heading-with-edit"><h1>The Hessian of the distance function</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:97:1" title="Edit section at source line 97" aria-label="Edit section in VS Code">Edit</a></div>
+<p>Fix \(p\in\mathbb H^m\) and let \(r=d(p,\cdot)\). On \(\mathbb H^m\setminus\{p\}\), \(\nabla r=\partial_r\). Let \(X,Y\) be angular coordinate fields. The Koszul formula gives</p>
+<p>\[2\langle\nabla_X\partial_r,Y\rangle=\partial_r\langle X,Y\rangle
+=2\coth r\,\langle X,Y\rangle.\]</p>
+<p>Since \(\nabla_X\partial_r\) has no radial component and \(\nabla_{\partial_r}\partial_r=0\), we obtain</p>
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:103:1">\begin{equation}\label{hypHessian}
+\boxed{\displaystyle \nabla^2r=\coth r\,(g-dr\otimes dr),\qquad \Delta r=(m-1)\coth r.}
+\end{equation}</p>
+<p>There is no cut locus, so the formula holds at every point other than \(p\).</p>
+<p>For a second verification directly in the upper half-space, take \(p=(0,1)\) and \(u=\cosh r=(|x|^2+y^2+1)/(2y)\). Using the connection coefficients above, one computes</p>
+<p>\[\nabla^2 u=u g.\]</p>
+<p>For example, \(\partial_a\partial_bu=\delta_{ab}/y\) and \(\nabla_{\partial_a}\partial_b=\delta_{ab}\partial_y/y\), so</p>
+<p>\[\nabla^2u(\partial_a,\partial_b)=\frac{\delta_{ab}}{y}-\frac{\delta_{ab}}{y}\partial_yu=\frac{u}{y^2}\delta_{ab}.\]</p>
+<p>Likewise the mixed entries vanish and \(\nabla^2u(\partial_y,\partial_y)=u/y^2\). Applying the chain rule to \(u=\cosh r\) gives</p>
+<p>\[\nabla^2u=\sinh r\,\nabla^2r+\cosh r\,dr\otimes dr,\]</p>
+<p>which yields \eqref{hypHessian}. This check also exhibits the analogy with \(\nabla^2(\cos r)=-\cos r\,g\) on the unit sphere.</p>
+<div class="wiki-heading-with-edit"><h1>Geodesic spheres and radial functions</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:116:1" title="Edit section at source line 116" aria-label="Edit section in VS Code">Edit</a></div>
+<p>Let \(S_r(p)\) carry the outward unit normal \(\nu=\nabla r\). Following our sign convention,</p>
+<p>\[\mathrm{II}(X,Y)=\langle\nabla_XY,\nu\rangle=-\langle\nabla_X\nu,Y\rangle=-\coth r\,g(X,Y),\qquad X,Y\in TS_r(p).\]</p>
+<p>The covariant derivatives here are intrinsic to hyperbolic space. The principal curvatures with this convention are \(-\coth r\); reversing the normal or the convention reverses the signs.</p>
+<p>For \(f=\psi(r)\),</p>
+<p>\[\nabla^2f=\psi''(r)dr\otimes dr+\psi'(r)\coth r\,(g-dr\otimes dr),\qquad
+\Delta f=\psi''(r)+(m-1)\coth r\,\psi'(r).\]</p>
+<p>In particular,</p>
+<p>\[\nabla^2\left(\frac{r^2}{2}\right)=dr\otimes dr+r\coth r\,(g-dr\otimes dr),\qquad \nabla^2(\cosh r)=\cosh r\,g.\]</p>
+<p>The squared distance is smooth at \(p\), and its Hessian there is \(g_p\); note that \(r\coth r\to1\) as \(r\downarrow0\). The model coefficient \(\coth r=s_{-1}'(r)/s_{-1}(r)\) arises from \(s_{-1}(r)=\sinh r\) and the Jacobi equation \(s''-s=0\). Compare <a href="/notes/SphereHessian/">The Hessian of the Distance Function on a Sphere</a> and <a href="/notes/Comparison/">Comparison theorems</a>.</p>
+<div class="wiki-heading-with-edit"><h1>References</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/HyperbolicModels.wiki:129:1" title="Edit section at source line 129" aria-label="Edit section in VS Code">Edit</a></div>
+<ol class="references"><li id="ref-LeeModels">[Lee] J. M. Lee, Riemannian Manifolds: An Introduction to Curvature, Springer, Chapter 3, model spaces of constant curvature.</li></ol>
+</article>
+      <footer>Source-controlled math notes · GitHub Pages</footer>
+    </main>
+  </div>
+  <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>

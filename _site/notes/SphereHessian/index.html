@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>The Hessian of the Distance Function on a Sphere · Mathematical Notes</title>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/assets/wiki.css">
+  <script>
+    // Set theme before painting to avoid a light-mode flash.
+    (function () {
+      var choice;
+      try { choice = localStorage.getItem('math-wiki-theme'); } catch (e) {}
+      var dark = choice === 'dark' || (choice !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true,
+        tags: 'ams',
+        packages: {'[+]': ['ams']},
+        macros: {
+          dbb: '\\bar{\\partial}_b',
+          Ric: '\\operatorname{Ric}',
+          di: '\\operatorname{div}',
+          trace: '\\operatorname{tr}',
+          "grad": "\\operatorname{grad}", "dimension": "\\operatorname{dim}", "trace": "\\operatorname{tr}", "di": "\\operatorname{div}", "ricci": "\\operatorname{Ric}", "sc": "\\operatorname{Scal}", "tor": "\\operatorname{Tor}", "dist": "\\operatorname{dist}", "hess": "\\operatorname{Hess}", "Span": "\\operatorname{span}", "rank": "\\operatorname{rank}", "supp": "\\operatorname{supp}", "id": "\\operatorname{Id}", "Cl": "\\operatorname{Cl}", "zz": "\\mathbb Z", "rr": "\\mathbb R", "cc": "\\mathbb C", "qq": "\\mathbb Q", "ss": "\\mathbb S", "oo": "\\infty", "db": "\\partial_b", "dbb": "\\bar{\\partial}_b", "lap": "\\Delta", "fint": "\\mathop{\\int\\mkern-17mu-}\\nolimits", "la": "\\langle", "ra": "\\rangle", "dd": "\\,\\mathrm{d}v_g", "ip": ["\\langle #1,#2\\rangle", 2]
+        }
+      },
+      options: {skipHtmlTags: ['script','noscript','style','textarea','pre','code']}
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style id="wiki-section-jump-css">
+
+/* Chapter Edit links */
+
+article .wiki-heading-with-edit {
+    position: relative;
+}
+
+article .wiki-heading-with-edit > .wiki-source-jump {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+
+    font: normal 0.76rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: 0.55;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Theorem Edit links */
+
+article .theorem {
+    position: relative;
+}
+
+article .theorem > .wiki-source-jump {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.65rem;
+
+    font: normal 0.73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: 0.50;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Keep the link beside the tag without changing MathJax alignment. */
+article .wiki-equation-jump {
+    display: inline-block;
+    margin-left: .5em;
+    font: normal .73rem/1.4 system-ui, sans-serif;
+    color: inherit;
+    opacity: .55;
+    text-decoration: none;
+}
+article .wiki-equation-jump:hover,
+article .wiki-equation-jump:focus-visible { opacity: 1; text-decoration: underline; }
+
+/* Hover and keyboard focus */
+
+article .wiki-heading-with-edit >
+.wiki-source-jump:hover,
+
+article .wiki-heading-with-edit >
+.wiki-source-jump:focus-visible,
+
+article .theorem >
+.wiki-source-jump:hover,
+
+article .theorem >
+.wiki-source-jump:focus-visible {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Small screens */
+
+@media (max-width: 700px) {
+    article .wiki-heading-with-edit >
+    .wiki-source-jump {
+        position: static;
+        display: block;
+        text-align: right;
+        transform: none;
+        margin-top: -0.4em;
+    }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/notes/">∑ &nbsp; Mathematical Notes</a>
+    <div class="header-actions">
+      <span class="right">Personal wiki</span>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">☾ Dark</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-index" href="/notes/">All notes</a>
+      <input id="search" type="search" placeholder="Search notes…" aria-label="Search notes">
+      <div id="results"></div>
+      <div id="page-toc" class="page-toc" aria-label="Contents of this page" hidden>
+        <div class="toc-heading">On this page</div>
+        <ul id="page-toc-list"></ul>
+      </div>
+      <div class="aside-help">Links: <code>[[Sas]]</code><br>Formulas: <code>$...$</code></div>
+    </aside>
+    <main>
+      <nav><div class="wiki-breadcrumbs" aria-label="Breadcrumb"><span class="breadcrumb-separator"><a class="wiki-home-link" href="/notes/">All notes</a> › </span><span class="breadcrumb-current" aria-current="page">The Hessian of the Distance Function on a Sphere</span></div></nav>
+      <h1>The Hessian of the Distance Function on a Sphere</h1>
+      <article><p>The geometry of space forms provides the model calculations underlying the Hessian and Laplacian comparison theorems. We calculate the Hessian of the distance from a point on a sphere, first in geodesic polar coordinates and then by using the standard Euclidean embedding. The two methods exhibit, respectively, the geometry of geodesic spheres and the role of the second fundamental form of the ambient sphere.</p>
+<div class="wiki-heading-with-edit"><h1>Geodesic polar coordinates on the unit sphere</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/SphereHessian.wiki:5:1" title="Edit section at source line 5" aria-label="Edit section in VS Code">Edit</a></div>
+<p>Let \(\mathbb S^m=\{x\in\mathbb R^{m+1}:|x|=1\}\) carry its standard metric \(g\), and fix \(p\in\mathbb S^m\). Write \(r(x)=d(p,x)\). The function \(r\) is smooth on \(\mathbb S^m\setminus\{p,-p\}\); throughout the local calculations below, \(0&lt;r&lt;\pi\). We use the convention</p>
+<p>\[\nabla^2 f(X,Y)=\langle\nabla_X\nabla f,Y\rangle\]</p>
+<p>and \(\Delta f=\operatorname{tr}_g\nabla^2 f\).</p>
+<p>For a unit vector \(\theta\in T_p\mathbb S^m\), the great circle through \(p\) with initial velocity \(\theta\) is</p>
+<p>\[\gamma_\theta(t)=\cos t\,p+\sin t\,\theta.\]</p>
+<p>Indeed, \(\gamma_\theta(0)=p\), \(\gamma_\theta'(0)=\theta\), and \(|\gamma_\theta'|=1\). Its acceleration is normal to the sphere, so it is a geodesic. Thus</p>
+<p>\[F(r,\theta)=\exp_p(r\theta)=\cos r\,p+\sin r\,\theta.\]</p>
+<p>The following meridian section illustrates the exponential map. The arrow \(\theta\) is tangent at \(p\), and the highlighted great-circle arc has length \(r\).</p>
+<div class="wiki-tikz"><img src="/assets/tikz/cdf137b05a54cdaad73dae710e17510e574fea2c6112b6a0a718a4ae2c173965.svg" alt="TikZ diagram"></div>
+<p>For \(0&lt;r&lt;\pi\), this is the unique minimizing geodesic segment from \(p\) to \(F(r,\theta)\). Conversely, if \(x\ne p,-p\), then</p>
+<p>\[r=\arccos\langle p,x\rangle,\qquad \theta=\frac{x-\cos r\,p}{\sin r}\]</p>
+<p>uniquely recover the coordinates. At \(r=0\) and \(r=\pi\) all angular directions give \(p\) and \(-p\), respectively.</p>
+<div class="wiki-heading-with-edit"><h2>The metric and the Gauss lemma</h2><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/SphereHessian.wiki:32:1" title="Edit section at source line 32" aria-label="Edit section in VS Code">Edit</a></div>
+<p>On a general Riemannian manifold, the Gauss lemma says that the radial geodesics \(r\mapsto\exp_p(r\theta)\) are orthogonal to the geodesic spheres, wherever these polar coordinates are valid. As the radial geodesics have unit speed, the metric takes the form</p>
+<p>\[g=dr^2+\sum_{i,j=1}^{m-1}g_{ij}(r,\theta)\,d\theta^i d\theta^j.\]</p>
+<p>The lemma eliminates mixed radial-angular terms; it does not by itself determine the angular coefficients.</p>
+<p>For the sphere these coefficients follow from the explicit exponential map. Let \(U,V\in T_\theta\mathbb S^{m-1}\), where \(\mathbb S^{m-1}\) is the unit sphere in \(T_p\mathbb S^m\). Then</p>
+<p>\[dF(U)=\sin r\,U,\qquad \partial_rF=-\sin r\,p+\cos r\,\theta.\]</p>
+<p>Since \(U\) is orthogonal to both \(p\) and \(\theta\), \(\langle\partial_rF,dF(U)\rangle=0\), directly verifying the Gauss lemma in this model. Moreover,</p>
+<p>\[\langle dF(U),dF(V)\rangle=\sin^2r\,\langle U,V\rangle.\]</p>
+<p>Consequently the pullback metric is</p>
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/SphereHessian.wiki:43:1">\begin{equation}
+    g=dr^2+\sin^2r\,g_{\mathbb S^{m-1}}.
+\end{equation}</p>
+<p>The factorization of the angular metric by \(\sin^2r\) is special to the spherical model; a general polar metric need not be a warped product with a fixed angular metric.</p>
+<div class="wiki-heading-with-edit"><h1>The Hessian in polar coordinates</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/SphereHessian.wiki:48:1" title="Edit section at source line 48" aria-label="Edit section in VS Code">Edit</a></div>
+<p>Since \(g(\partial_r,\partial_r)=1\) and \(\partial_r\) is orthogonal to the angular directions, \(\nabla r=\partial_r\). Also, the radial coordinate curves are geodesics, so \(\nabla_{\partial_r}\partial_r=0\).</p>
+<p>Let \(X,Y\) be angular coordinate vector fields, extended with \([\partial_r,X]=[\partial_r,Y]=0\). The Koszul formula yields</p>
+<p>\[2\langle\nabla_X\partial_r,Y\rangle=\partial_r\langle X,Y\rangle.\]</p>
+<p>As \(\langle X,Y\rangle=\sin^2r\,g_{\mathbb S^{m-1}}(X,Y)\),</p>
+<p>\[\partial_r\langle X,Y\rangle=2\cot r\,\langle X,Y\rangle.\]</p>
+<p>Furthermore \(\langle\nabla_X\partial_r,\partial_r\rangle=\frac12X|\partial_r|^2=0\). Thus</p>
+<p>\[\nabla_X\partial_r=\cot r\,X\]</p>
+<p>for angular \(X\). Since the covariant derivative is tensorial in \(X\), the same pointwise identity holds for any vector tangent to the geodesic sphere.</p>
+<p>Decomposing an arbitrary vector into radial and angular components gives</p>
+<p data-wiki-equation-source="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/SphereHessian.wiki:61:1">\begin{equation}\label{sphereHessian}
+\nabla^2r=\cot r\,(g-dr\otimes dr),\qquad 0&lt;r&lt;\pi.
+\end{equation}</p>
+<p>The Hessian vanishes in the radial direction and acts as \(\cot r\) times the metric in directions tangent to the geodesic sphere. Taking the trace yields</p>
+<p>\[\Delta r=(m-1)\cot r.\]</p>
+<div class="wiki-heading-with-edit"><h1>A calculation using the Euclidean embedding</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/SphereHessian.wiki:67:1" title="Edit section at source line 67" aria-label="Edit section in VS Code">Edit</a></div>
+<p>Define</p>
+<p>\[u(x)=\langle p,x\rangle\]</p>
+<p>on \(\mathbb S^m\). Since \(u=\cos r\), it suffices to compute its intrinsic gradient and Hessian. Orthogonal projection of the ambient vector \(p\) onto \(T_x\mathbb S^m\) gives</p>
+<p>\[\nabla u=p-u x,\qquad |\nabla u|^2=1-u^2.\]</p>
+<p>Let \(D\) denote the Levi-Civita connection of the Euclidean ambient space. If \(X\) is tangent to the sphere, then</p>
+<p>\[D_X(\nabla u)=-X(u)x-uX.\]</p>
+<p>Taking the tangential component shows that \(\nabla_X\nabla u=-uX\). Hence</p>
+<p>\[\nabla^2u=-u g.\]</p>
+<p>On the other hand the Hessian chain rule for \(u=\cos r\) gives</p>
+<p>\[\nabla^2u=-\sin r\,\nabla^2r-\cos r\,dr\otimes dr.\]</p>
+<p>Equating the two expressions and dividing by \(\sin r&gt;0\) recovers \eqref{sphereHessian}.</p>
+<div class="wiki-heading-with-edit"><h1>Geodesic spheres and radial functions</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/SphereHessian.wiki:81:1" title="Edit section at source line 81" aria-label="Edit section in VS Code">Edit</a></div>
+<p>Let \(S_r(p)\) be the geodesic sphere of radius \(r\):</p>
+<p>\[
+S_r(p)=\{x\in\mathbb S^m:d(p,x)=r\},
+\qquad 0&lt;r&lt;\pi
+\]</p>
+<p>with outward unit normal \(\nu=\nabla r\). We use the convention</p>
+<p>\[\mathrm{II}(X,Y)=\langle\nabla_XY,\nu\rangle=-\langle\nabla_X\nu,Y\rangle,\qquad X,Y\in TS_r(p),\]</p>
+<p>where \(\nabla\) is the connection of \(\mathbb S^m\). The equality follows by differentiating \(\langle Y,\nu\rangle=0\). Thus the second fundamental form and the Hessian are related by</p>
+<p>\[\mathrm{II}(X,Y)=-\nabla^2r(X,Y),\qquad \mathrm{II}=-\cot r\,g|_{TS_r(p)}.\]</p>
+<p>In particular, \(S_{\pi/2}(p)\) is totally geodesic. The sign of \(\mathrm{II}\) changes if the unit normal is reversed.</p>
+<p>For \(0&lt;r&lt;\pi/2\), the following schematic depicts a normal section of \(S_r(p)\): \(\nu\) points outward, while the normal component of \(\nabla_X X\) points inward. It illustrates the chosen sign convention; it is not an ambient Euclidean drawing of the entire spherical manifold.</p>
+<div class="wiki-tikz"><img src="/assets/tikz/f020b54a0fc2f934d70785dfcd9cf4f5119c23b24791d1d90c8933fd320f37b2.svg" alt="TikZ diagram"></div>
+<p>For a smooth function \(\psi:(0,\pi)\to\mathbb R\), the chain rule and \eqref{sphereHessian} give</p>
+<p>\[\nabla^2(\psi\circ r)=\psi''(r)\,dr\otimes dr+\psi'(r)\cot r\,(g-dr\otimes dr),\]</p>
+<p>and hence</p>
+<p>\[\Delta(\psi\circ r)=\psi''(r)+(m-1)\cot r\,\psi'(r).\]</p>
+<p>In particular,</p>
+<p>\[\nabla^2\left(\frac{r^2}{2}\right)=dr\otimes dr+r\cot r\,(g-dr\otimes dr),\qquad \nabla^2(\cos r)=-\cos r\,g.\]</p>
+<p>Although \(r\) is not smooth at \(p\), \(r^2/2\) is smooth near \(p\), and its Hessian at \(p\) is \(g_p\); this also agrees with \(r\cot r\to1\).</p>
+<div class="wiki-heading-with-edit"><h1>The positive-curvature model and comparison</h1><a class="wiki-source-jump" href="vscode://file/Users/hui/Documents/math-wiki/math-wiki/notes/SphereHessian.wiki:115:1" title="Edit section at source line 115" aria-label="Edit section in VS Code">Edit</a></div>
+<p>Let \(\mathbb S_K^m\) be the sphere of radius \(1/\sqrt K\) with its induced metric, where \(K&gt;0\). Its sectional curvature is \(K\), and for \(0&lt;r&lt;\pi/\sqrt K\) the metric in geodesic polar coordinates is</p>
+<p>\[g=dr^2+\frac{\sin^2(\sqrt K\,r)}{K}\,g_{\mathbb S^{m-1}}.\]</p>
+<p>The same calculation yields</p>
+<p>\[\boxed{\displaystyle \nabla^2r=\sqrt K\cot(\sqrt K\,r)(g-dr\otimes dr),\qquad \Delta r=(m-1)\sqrt K\cot(\sqrt K\,r).}\]</p>
+<p>The upper endpoint is the cut point of \(p\); neither displayed formula is asserted there.</p>
+<p>More generally, define</p>
+<p>\[s_K(r)=\begin{cases}
+\dfrac{\sin(\sqrt K\,r)}{\sqrt K},&amp;K&gt;0,\\
+r,&amp;K=0,\\
+\dfrac{\sinh(\sqrt{-K}\,r)}{\sqrt{-K}},&amp;K&lt;0.
+\end{cases}\]</p>
+<p>Then \(s_K''+Ks_K=0\), \(s_K(0)=0\), and \(s_K'(0)=1\). On the simply connected space form of curvature \(K\), in the region where \(r\) is smooth and \(s_K(r)&gt;0\),</p>
+<p>\[\nabla^2r=\frac{s_K'(r)}{s_K(r)}(g-dr\otimes dr).\]</p>
+<p>The function \(s_K\) also describes the length of angular Jacobi fields with the standard initial conditions. This connects the model calculation to Hessian comparison, where the Jacobi equation and curvature bounds control the Hessian of distance on a general manifold. See also <a href="/notes/Comparison/">Comparison theorems</a>.</p>
+</article>
+      <footer>Source-controlled math notes · GitHub Pages</footer>
+    </main>
+  </div>
+  <script src="/assets/wiki.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) return;
+  MathJax.startup.promise.then(function () {
+    document.querySelectorAll('article p[data-wiki-equation-source]').forEach(function (p) {
+      p.querySelectorAll('mjx-labels mjx-mtd[id]').forEach(function (tag) {
+        if (tag.querySelector('.wiki-source-jump')) return;
+        const link = document.createElement('a');
+        link.className = 'wiki-source-jump wiki-equation-jump';
+        link.href = p.dataset.wikiEquationSource;
+        link.title = 'Edit equation in VS Code';
+        link.setAttribute('aria-label', 'Edit equation in VS Code');
+        link.textContent = 'Edit';
+        tag.appendChild(link);
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>
